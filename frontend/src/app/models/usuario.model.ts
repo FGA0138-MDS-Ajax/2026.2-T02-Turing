@@ -3,6 +3,8 @@ export interface UsuarioCreateRequest{
     email: string;
     senha: string;
     telefone?: string | null;
+    // LGPD (C08.1): obrigatorio no cadastro publico de motoristas.
+    aceite_privacidade?: boolean;
 }
 
 export interface UsuarioUpdateRequest{
@@ -22,6 +24,7 @@ export interface Usuario{
     ativo: boolean;
     perfil: Perfil;
     criado_em: Date;
+    anonimizado?: boolean;
 }
 
 export enum Perfil {

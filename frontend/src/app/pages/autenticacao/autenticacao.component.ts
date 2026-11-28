@@ -10,7 +10,8 @@ import { LoginInput } from '../../models/autorizacao.model';
 import { Router } from '@angular/router';
 import { HttpResponse } from '@angular/common/http';
 import { ERRO_CADASTRO_DEFAULT, ERRO_LOGIN_DEFAULT, ERRO_LOGOUT_DEFAULT, Mensagem, TipoMensagem } from '../../models/mensagem.model';
-import { validarEmailUsuario, validarNomeUsuario, validarSenhaUsuario, validarTelefoneUsuario } from '../../shared/validacaoUsuario.util';
+import { ERRO_ACEITE_PRIVACIDADE, validarEmailUsuario, validarNomeUsuario, validarSenhaUsuario, validarTelefoneUsuario } from '../../shared/validacaoUsuario.util';
+import { RouterLink } from '@angular/router';
 
 type Aba = 'login-usuario' | 'cadastro-usuario' | 'usuario-logado';
 
@@ -19,7 +20,7 @@ type ErrosFormCadastro = Partial<Record<keyof UsuarioCreateRequest, string>>;
 
 @Component({
     selector: 'app-autenticacao',
-    imports: [CommonModule, FormsModule, NavbarComponent],
+    imports: [CommonModule, FormsModule, NavbarComponent, RouterLink],
     templateUrl: './autenticacao.component.html',
     styleUrls: ['./autenticacao.component.css', '../../shared/painel-base.css']
 })
@@ -149,7 +150,8 @@ export class AutenticacaoComponent {
         const inputCadastro = {
             nome: this.formCadastro.nome,
             email: this.formCadastro.email,
-            senha: this.formCadastro.senha
+            senha: this.formCadastro.senha,
+            aceite_privacidade: true
         } as UsuarioCreateRequest;
         if(this.formCadastro.telefone){
             inputCadastro.telefone = this.formCadastro.telefone;
@@ -229,6 +231,10 @@ export class AutenticacaoComponent {
         const erroTelefone = validarTelefoneUsuario(f.telefone);
         if(erroTelefone) {
             erros.telefone = erroTelefone;
+        };
+        // LGPD (C08.1): o aceite da Politica de Privacidade e obrigatorio.
+        if(f.aceite_privacidade !== true) {
+            erros.aceite_privacidade = ERRO_ACEITE_PRIVACIDADE;
         };
 
         this.errosFormCadastro = erros;

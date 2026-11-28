@@ -9,7 +9,7 @@ import { Perfil, Usuario, UsuarioCreateRequest } from '../../models/usuario.mode
 import { AutenticacaoService } from '../../services/autenticacao.service';
 import { of, throwError } from 'rxjs';
 import { ERRO_CADASTRO_DEFAULT, ERRO_LOGIN_DEFAULT, ERRO_LOGOUT_DEFAULT, Mensagem, TipoMensagem } from '../../models/mensagem.model';
-import { ERRO_EMAIL_FORMATO, ERRO_EMAIL_VAZIO, ERRO_NOME_TAMANHO, ERRO_NOME_VAZIO, ERRO_SENHA_TAMANHO, ERRO_SENHA_VAZIO, ERRO_TELEFONE_FORMATO } from '../../shared/validacaoUsuario.util';
+import { ERRO_ACEITE_PRIVACIDADE, ERRO_EMAIL_FORMATO, ERRO_EMAIL_VAZIO, ERRO_NOME_TAMANHO, ERRO_NOME_VAZIO, ERRO_SENHA_TAMANHO, ERRO_SENHA_VAZIO, ERRO_TELEFONE_FORMATO } from '../../shared/validacaoUsuario.util';
 import { ERRO_CONEXAO_API } from '../../shared/erro.util';
 
 describe('AutenticacaoComponent', () => {
@@ -73,7 +73,8 @@ describe('AutenticacaoComponent', () => {
             nome: 'Usuario',
             email: 'email@gmail.com',
             senha: '12341234',
-            telefone: '(61) 99876-5432'
+            telefone: '(61) 99876-5432',
+            aceite_privacidade: true
         };
     }
 
@@ -341,7 +342,8 @@ describe('AutenticacaoComponent', () => {
                 component.formCadastro = {
                     nome: cadastroFormMock.nome,
                     email: cadastroFormMock.email,
-                    senha: cadastroFormMock.senha
+                    senha: cadastroFormMock.senha,
+                    aceite_privacidade: true
                 }
     
                 component.cadastrarUsuario();
@@ -349,7 +351,8 @@ describe('AutenticacaoComponent', () => {
                 expect(autenticacaoServiceMock.cadastrarMotorista).toHaveBeenCalledWith({
                     nome: cadastroFormMock.nome,
                     email: cadastroFormMock.email,
-                    senha: cadastroFormMock.senha
+                    senha: cadastroFormMock.senha,
+                    aceite_privacidade: true
                 });
                 expect(component.selecionarAba).toHaveBeenCalledWith('login-usuario', mensagem);
             })
@@ -368,7 +371,8 @@ describe('AutenticacaoComponent', () => {
                 expect(autenticacaoServiceMock.cadastrarMotorista).toHaveBeenCalledWith({
                     nome: cadastroFormMock.nome,
                     email: cadastroFormMock.email,
-                    senha: cadastroFormMock.senha
+                    senha: cadastroFormMock.senha,
+                    aceite_privacidade: true
                 });
                 expect(component.selecionarAba).toHaveBeenCalledWith('login-usuario', mensagem);
             })
@@ -392,7 +396,8 @@ describe('AutenticacaoComponent', () => {
                 expect(component.errosFormCadastro).toEqual({
                     nome: ERRO_NOME_VAZIO,
                     email: ERRO_EMAIL_VAZIO,
-                    senha: ERRO_SENHA_VAZIO
+                    senha: ERRO_SENHA_VAZIO,
+                    aceite_privacidade: ERRO_ACEITE_PRIVACIDADE
                 });
                 expect(autenticacaoServiceMock.cadastrarMotorista).toHaveBeenCalledTimes(0);
             })
@@ -437,6 +442,17 @@ describe('AutenticacaoComponent', () => {
     
                 expect(component.errosFormCadastro).toEqual({
                     telefone: ERRO_TELEFONE_FORMATO
+                });
+                expect(autenticacaoServiceMock.cadastrarMotorista).toHaveBeenCalledTimes(0);
+            })
+
+            it('deve trazer erro quando a politica de privacidade nao for aceita (LGPD)', () => {
+                component.formCadastro.aceite_privacidade = false;
+
+                component.cadastrarUsuario();
+
+                expect(component.errosFormCadastro).toEqual({
+                    aceite_privacidade: ERRO_ACEITE_PRIVACIDADE
                 });
                 expect(autenticacaoServiceMock.cadastrarMotorista).toHaveBeenCalledTimes(0);
             })

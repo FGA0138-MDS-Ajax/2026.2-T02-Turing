@@ -50,6 +50,10 @@ export interface AbaNavegacao {
 
         <div class="navbar-direita">
 
+          <a class="link-privacidade" routerLink="/privacidade">
+            Privacidade
+          </a>
+
           <div
             class="controles-acessibilidade"
             aria-label="Opções de acessibilidade"
@@ -218,6 +222,20 @@ export interface AbaNavegacao {
       flex: 1;
       gap: 1.25rem;
       margin-left: auto;
+    }
+
+    .link-privacidade {
+      flex-shrink: 0;
+      color: var(--or-texto-suave);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .link-privacidade:hover,
+    .link-privacidade:focus-visible {
+      color: var(--or-texto);
     }
 
     .controles-acessibilidade {

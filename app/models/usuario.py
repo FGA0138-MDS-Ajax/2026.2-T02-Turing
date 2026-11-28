@@ -20,6 +20,10 @@ class UsuarioModel(Base):
     telefone = Column(String(25), nullable=True)
     ativo = Column(Boolean, nullable=False, default=True)
     ultimo_acesso_em = Column(DateTime, nullable=True)
+    # LGPD (C08.1): registro do consentimento e da anonimizacao da conta.
+    privacidade_aceita_em = Column(DateTime, nullable=True)
+    privacidade_versao = Column(String(20), nullable=True)
+    anonimizado_em = Column(DateTime, nullable=True)
     criado_em = Column(TIMESTAMP, server_default=func.now(), nullable=False)
     atualizado_em = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now(), nullable=False)
     perfil = relationship("PerfilModel")

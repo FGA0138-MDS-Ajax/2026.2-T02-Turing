@@ -35,6 +35,10 @@ CREATE TABLE usuarios (
     telefone VARCHAR(25) NULL,
     ativo BOOLEAN NOT NULL DEFAULT TRUE,
     ultimo_acesso_em DATETIME NULL,
+    -- LGPD (C08.1): consentimento com a politica e anonimizacao da conta
+    privacidade_aceita_em DATETIME NULL,
+    privacidade_versao VARCHAR(20) NULL,
+    anonimizado_em DATETIME NULL,
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     PRIMARY KEY (id),

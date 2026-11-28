@@ -131,7 +131,27 @@
                     >
                     <span *ngIf="errosFormCadastro.telefone" id="erro-telefoneCadastro" class="erro-campo">{{ errosFormCadastro.telefone }}</span>
                 </div>
-                
+                <!-- LGPD (C08.1): consentimento livre, informado e inequivoco -->
+                <div class="campo ocupa-tudo campo-aceite" [class.campo-erro]="errosFormCadastro.aceite_privacidade">
+                    <label for="aceitePrivacidadeCadastro" class="rotulo-aceite">
+                        <input
+                            name="aceitePrivacidade"
+                            id="aceitePrivacidadeCadastro"
+                            type="checkbox"
+                            [(ngModel)]="formCadastro.aceite_privacidade"
+                            (ngModelChange)="formCadastro.aceite_privacidade = $event; revalidarCadastro()"
+                            [attr.aria-invalid]="!!errosFormCadastro.aceite_privacidade"
+                            [attr.aria-describedby]="errosFormCadastro.aceite_privacidade ? 'erro-aceitePrivacidade' : null"
+                        >
+                        <span>
+                            Li e aceito a
+                            <a routerLink="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>
+                            e autorizo o tratamento dos meus dados para o planejamento das entregas.
+                        </span>
+                    </label>
+                    <span *ngIf="errosFormCadastro.aceite_privacidade" id="erro-aceitePrivacidade" class="erro-campo">{{ errosFormCadastro.aceite_privacidade }}</span>
+                </div>
+
             </div>
             <div class="acoes-form">
                 <button type="submit" class="botao botao-primario" [disabled]="cadastrando">Efetuar cadastro</button>
@@ -145,6 +165,7 @@
             <button class="botao botao-primario" type="button" [disabled]="this.deslogando" (click)="deslogarUsuario()">
                 Fazer logout
             </button>
+            <p><a routerLink="/privacidade">Privacidade e meus dados</a></p>
         </div>
     </section>
 

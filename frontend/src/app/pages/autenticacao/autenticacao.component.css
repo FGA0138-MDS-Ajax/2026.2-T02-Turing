@@ -6,3 +6,17 @@
         margin-left: 1rem;
     }
 }
+/* LGPD (C08.1): aceite da politica de privacidade */
+.campo .rotulo-aceite {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-weight: 400;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.rotulo-aceite input[type='checkbox'] {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+}

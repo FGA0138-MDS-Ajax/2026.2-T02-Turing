@@ -1,0 +1,89 @@
+.meus-dados,
+.aviso-login {
+    margin-bottom: 1.25rem;
+}
+
+.acao-titular {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--linha);
+}
+
+.acao-titular h3 {
+    margin: 0 0 0.25rem;
+    font-size: 0.95rem;
+}
+
+.acao-titular p {
+    margin: 0;
+    max-width: 65ch;
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.acao-perigo h3 {
+    color: var(--perigo);
+}
+
+.ocupa-largura {
+    flex: 1;
+}
+
+.form-exclusao {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 360px;
+    margin-top: 1rem;
+}
+
+.campo .rotulo-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.aviso-login {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.aviso-login p {
+    margin: 0;
+}
+
+.politica h2 {
+    margin-top: 1.5rem;
+}
+
+.politica h2:first-child {
+    margin-top: 0;
+}
+
+.politica p,
+.politica li {
+    color: var(--texto);
+    font-size: 0.95rem;
+}
+
+.politica ul {
+    padding-left: 1.25rem;
+}
+
+.politica li + li {
+    margin-top: 0.35rem;
+}
+
+.nota {
+    margin: 1rem 0 0;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+}

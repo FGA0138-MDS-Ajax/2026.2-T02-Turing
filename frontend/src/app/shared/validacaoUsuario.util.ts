@@ -5,6 +5,7 @@ export const ERRO_EMAIL_FORMATO = 'Email deve seguir o formato: "fulano@gmail.co
 export const ERRO_SENHA_VAZIO = 'Digite uma senha.';
 export const ERRO_SENHA_TAMANHO = 'Senha deve ter ao menos 8 caracteres.';
 export const ERRO_TELEFONE_FORMATO = 'Telefone deve seguir o formato: "(61) 99876-5432".';
+export const ERRO_ACEITE_PRIVACIDADE = 'É necessário aceitar a Política de Privacidade para criar a conta.';
 
 export function validarNomeUsuario(nome: string | undefined): string | null {
     if (nome === undefined || !nome.trim()) {
