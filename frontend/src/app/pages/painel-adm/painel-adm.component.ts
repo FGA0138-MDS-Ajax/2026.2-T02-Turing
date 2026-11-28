@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
@@ -7,10 +7,8 @@ import { mensagemDeErro } from '../../shared/erro.util';
 import { UsuarioCreateRequest, Usuario, UsuarioUpdateRequest } from '../../models/usuario.model';
 import { UsuarioService } from '../../services/usuario.service';
 import { HttpResponse } from '@angular/common/http';
-import { Mensagem, TipoMensagem } from '../../models/mensagem.model';
+import { Mensagem, TipoMensagem, ERRO_CADASTRO_DEFAULT, ERRO_DESATIVAR_DEFAULT, ERRO_EDICAO_DEFAULT, ERRO_EDICAO_SENHA_DEFAULT, ERRO_LISTAR_DEFAULT, ERRO_REATIVAR_DEFAULT } from '../../models/mensagem.model';
 import { limpaCampoTelefoneUsuario, telefonesUsuarioIguais, validarEmailUsuario, validarNomeUsuario, validarSenhaUsuario, validarTelefoneUsuario } from '../../shared/validacaoUsuario.util';
-import { AutenticacaoService } from '../../services/autenticacao.service';
-import { Router } from '@angular/router';
 
 type Aba = 'listar-usuario' | 'cadastrar-usuario' | 'editar-usuario' | 'detalhar-usuario';
 type erroEdicao = '' | 'validacao' | 'igual';
@@ -30,22 +28,13 @@ export class PainelAdmComponent implements OnInit{
         { id: 'listar-usuario', rotulo: 'Usuários' }
     ];
     get abaDestaque(): string {
-        if(
-            this.abaAtiva === 'listar-usuario' ||
-            this.abaAtiva === 'cadastrar-usuario' ||
-            this.abaAtiva === 'editar-usuario' ||
-            this.abaAtiva === 'detalhar-usuario'
-        ) {
-            return 'listar-usuario';
-        }
-        return '';
+        return 'listar-usuario';
     }
 
     public usuarios: Array<Usuario> = [];
 
     public abaAtiva: Aba = 'listar-usuario';
 
-    public isAdm: boolean = false;
     public deslogando: boolean = false;
 
     public mensagem: Mensagem | null = null;
@@ -71,44 +60,11 @@ export class PainelAdmComponent implements OnInit{
 
     constructor(
         private _cdr: ChangeDetectorRef,
-        private _router: Router,
-        private _usuarioService: UsuarioService,
-        private _autenticacaoService: AutenticacaoService
+        private _usuarioService: UsuarioService
     ){}
 
     ngOnInit(): void {
-        this.checkAdm();
         this.atualizarListaUsuarios();
-    }
-
-    public checkAdm(): void {
-        this.isAdm = Boolean(sessionStorage.getItem('TipoUsuario') === 'ADM') && Boolean(sessionStorage.getItem('BearerToken'));
-    }
-
-    public deslogar():void {
-        this.deslogando = true;
-
-        this._autenticacaoService.logout().pipe(
-            takeUntil(this._destroy$)
-        ).subscribe({
-            next: (response: HttpResponse<any>) => {
-                if(response.status === 204){
-                    this._autenticacaoService.removerSessionLogin();
-                    this.deslogando = false;
-                    this._router.navigate(['home']);
-                }
-            },
-            error: (erro) => {
-                this.mensagem = {
-                    tipo: TipoMensagem.ERRO,
-                    texto: mensagemDeErro(
-                        erro,
-                        'Não foi possível fazer logout, tente novamente.'
-                    )
-                } as Mensagem;
-                this.deslogando = false;
-            }
-        });
     }
 
     public atualizarListaUsuarios(): void {
@@ -117,10 +73,6 @@ export class PainelAdmComponent implements OnInit{
     };
 
     public selecionarAba(aba: string, mensagem: Mensagem | null): void {
-        if(!this.isAdm){
-            return
-        }
-
         this.mensagem = mensagem;
 
         this.formCadastro = {} as UsuarioCreateRequest;
@@ -186,9 +138,8 @@ export class PainelAdmComponent implements OnInit{
                 this.carregando = false;
             },
             error: (erro) => {
-                console.log(erro);
                 this.usuarios = [];
-                this.erroLista = mensagemDeErro(erro, 'Não foi possível carregar os usuários. Tente novamente mais tarde.');
+                this.erroLista = mensagemDeErro(erro, ERRO_LISTAR_DEFAULT);
                 this.carregando = false;
             }
         });
@@ -200,7 +151,7 @@ export class PainelAdmComponent implements OnInit{
         if(!this._validarCadastro() || this.cadastrando){
             return;
         }
-            
+
         this.cadastrando = true;
         this._usuarioService.cadastrarUsuario(
             this._setUsuarioCadastroInput()
@@ -220,7 +171,7 @@ export class PainelAdmComponent implements OnInit{
                     tipo: TipoMensagem.ERRO,
                     texto: mensagemDeErro(
                         erro,
-                        'Não foi possível cadastrar o usuário. Confira os dados e tente novamente.'
+                        ERRO_CADASTRO_DEFAULT
                     )
                 };
                 this.tentouCadastrar = false;
@@ -230,8 +181,11 @@ export class PainelAdmComponent implements OnInit{
     }
 
     public reativarUsuario(): void {
-        this.editando = true;
+        if(this.editando) {
+            return;
+        }
 
+        this.editando = true;
         this._usuarioService.atualizarUsuario(
             this.usuarioEditado.id,
             this._setUsuarioReativarInput()
@@ -252,7 +206,7 @@ export class PainelAdmComponent implements OnInit{
                     tipo: TipoMensagem.ERRO,
                     texto: mensagemDeErro(
                         erro,
-                        'Não foi possível reativar o usuário. Tente novamente mais tarde.'
+                        ERRO_REATIVAR_DEFAULT
                     )
                 };
                 this.editando = false;
@@ -261,8 +215,11 @@ export class PainelAdmComponent implements OnInit{
     }
 
     public desativarUsuario(): void {
-        this.editando = true;
+        if(this.editando) {
+            return;
+        }
 
+        this.editando = true;
         this._usuarioService.excluirUsuario(
             this.usuarioEditado.id
         ).pipe(
@@ -284,7 +241,7 @@ export class PainelAdmComponent implements OnInit{
                     tipo: TipoMensagem.ERRO,
                     texto: mensagemDeErro(
                         erro,
-                        'Não foi possível desativar o usuário. Tente novamente mais tarde.'
+                        ERRO_DESATIVAR_DEFAULT
                     )
                 };
                 this.editando = false;
@@ -331,7 +288,7 @@ export class PainelAdmComponent implements OnInit{
                     tipo: TipoMensagem.ERRO,
                     texto: mensagemDeErro(
                         erro,
-                        'Não foi possível atualizar o usuário. Tente novamente mais tarde.'
+                        ERRO_EDICAO_DEFAULT
                     )
                 };
                 this.tentouEditar = false;
@@ -368,7 +325,7 @@ export class PainelAdmComponent implements OnInit{
                     tipo: TipoMensagem.ERRO,
                     texto: mensagemDeErro(
                         erro,
-                        'Não foi possível alterar senha. Tente novamente mais tarde.'
+                        ERRO_EDICAO_SENHA_DEFAULT
                     )
                 };
                 this.editando = false;
