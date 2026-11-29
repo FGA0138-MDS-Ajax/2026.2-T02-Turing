@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
 import { AutenticacaoService } from '../../services/autenticacao.service';
-import { Mensagem, TipoMensagem } from '../../models/mensagem.model';
+import { ERRO_LOGOUT_DEFAULT, Mensagem, TipoMensagem } from '../../models/mensagem.model';
 import { Subject, takeUntil } from 'rxjs';
 import { HttpResponse } from '@angular/common/http';
 import { mensagemDeErro } from '../../shared/erro.util';
@@ -42,8 +42,11 @@ export class HomeComponent {
   }
 
   deslogar(): void {
-    this.deslogando = true;
+    if(this.deslogando){
+      return;
+    }
 
+    this.deslogando = true;
     this._autenticacaoService.logout()
       .pipe(takeUntil(this._destroy$))
       .subscribe({
@@ -59,7 +62,7 @@ export class HomeComponent {
             tipo: TipoMensagem.ERRO,
             texto: mensagemDeErro(
               erro,
-              'Não foi possível fazer logout, tente novamente.'
+              ERRO_LOGOUT_DEFAULT
             )
           };
 
