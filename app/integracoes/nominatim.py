@@ -8,6 +8,7 @@ import time
 import requests
 
 from app.core.config import settings
+from app.integracoes.erros import DescreverErroHttp
 
 
 # Limite de utilização do servidor público do Nominatim.
@@ -135,8 +136,9 @@ def GeocodificarEndereco(
         resultados = resposta.json()
 
     except (requests.RequestException, ValueError) as erro:
+        # C08.1: nao repassa a URL (com o endereco) para os logs.
         raise ErroNominatim(
-            f"Falha ao consultar o Nominatim: {erro}"
+            f"Falha ao consultar o Nominatim: {DescreverErroHttp(erro)}"
         ) from erro
 
     if not resultados:

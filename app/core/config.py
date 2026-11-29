@@ -23,6 +23,21 @@ class Settings:
     SESSAO_DURACAO_HORAS: int = int(os.getenv("SESSAO_DURACAO_HORAS", "12"))
     SESSAO_IDLE_MINUTOS: int = int(os.getenv("SESSAO_IDLE_MINUTOS", "30"))
 
+    # --- Seguranca e LGPD (C08.1) ---
+    # Versao vigente da Politica de Privacidade aceita no cadastro.
+    POLITICA_PRIVACIDADE_VERSAO: str = os.getenv("POLITICA_PRIVACIDADE_VERSAO", "1.0")
+    # Dias que sessoes encerradas (com IP e navegador) ficam guardadas.
+    SESSAO_RETENCAO_DIAS: int = int(os.getenv("SESSAO_RETENCAO_DIAS", "30"))
+    # Origens do frontend autorizadas a chamar a API, separadas por virgula.
+    CORS_ORIGENS: list = [
+        origem.strip()
+        for origem in os.getenv(
+            "CORS_ORIGENS",
+            "http://localhost:4200,http://127.0.0.1:4200"
+        ).split(",")
+        if origem.strip()
+    ]
+
     @property
     def DATABASE_URL(self) -> str:
         # Monta a URL de conexão exigida pelo SQLAlchemy para MySQL

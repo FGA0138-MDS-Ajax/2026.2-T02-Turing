@@ -29,5 +29,25 @@ Envie `Authorization: Bearer <token>` nas rotas protegidas. Para criar o primeir
 ## Janelas de tempo
 `POST /calcular-rota` aceita, para cada destino, `janela_inicio_min` e `janela_fim_min`, expressos em minutos desde a partida. Quando qualquer janela for informada, todas as paradas (exceto a origem/índice zero) precisam ter início e fim. O otimizador considera espera quando chega antes do início e rejeita sequências que ultrapassem o fim da janela.
 
+## Documentação
+
+[Documento de visão](https://docs.google.com/document/d/108L0faapmcmAy5MJK7_qShOT1ENTuuP5/edit)
+
+[Documento de arquitetura](https://docs.google.com/document/d/1HGeXzP9B5Apm4zyVWTtlkK5UOrv09t0c/edit)
+
 ## Observações
 A interface Angular de ADM está na pasta `frontend/` desta entrega como conjunto de arquivos de integração, não como projeto Angular completo (o ZIP frontend recebido originalmente continha apenas arquivos soltos).
+
+Atualmente se usa a ferramenta MkDocs para gerar sua documentação baseado nos seus arquivos markdowns, vocês podem achar mais instruções sobre o MkDocs através do link da documentação da ferramenta: [https://www.mkdocs.org/](https://www.mkdocs.org/).
+
+Também é usado uma "sub-ferramenta" do MkDocs para sua estilização, o Material Theme, que pode ser consultado através do link: [https://squidfunk.github.io/mkdocs-material/](https://squidfunk.github.io/mkdocs-material/).
+
+Este repositório também conta com uma pipeline de automatização de deploy do seu conteúdo MkDocs, para que a cada commit feito na main, a pipeline gere uma versão atualizada da sua documentação em minutos. Vale ressaltar que é importante realizar uma configuração para que tudo funcione da forma correta, as instruções são as seguintes:
+
+* Acesse as configurações do repositório;
+* Procure a aba de "Pages"
+* Em "Source" escolha a opção "Deploy from a branch";
+* Em "Branch" escolha "gh-pages";
+* Clique em salvar e pronto;
+
+Após essas etapas de configuração, o seu GitPages deve funcionar normalmente.
