@@ -1,84 +1,607 @@
-.botao-atualizar{
-    margin-right: 1rem;
+
+/* Painel ADM — identidade visual do OpenRoute. */
+
+:host {
+  --tinta: var(--or-texto);
+  --texto: var(--or-texto);
+  --texto-suave: var(--or-texto-suave);
+  --linha: var(--or-linha);
+  --fundo: var(--or-fundo);
+  --superficie: var(--or-superficie);
+  --acao: var(--or-terracota);
+  --acao-escura: var(--or-terracota-hover);
+
+  display: block;
+  min-height: 100vh;
+  background: var(--or-fundo);
+  color: var(--or-texto);
 }
 
-.coluna-acao {
-    text-align: right;
-    p{
-        cursor: pointer;
-        margin-inline: 10px;
-        font-size: larger;
-    }
+:host .conteudo {
+  width: min(100%, 1280px);
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4.3rem)
+    clamp(1rem, 3.6vw, 2.5rem) 5rem;
 }
 
-.fa-check-circle {
-    font-size: medium;
-    color: mediumseagreen;
-    margin: 0;
+:host .cabecalho-pagina {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
-.fa-times-circle {
-    font-size: medium;
-    color: red;
-    margin: 0;
+:host .cabecalho-pagina > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
-.formEdicaoPerfil {
-    line-height: 1.25;
+:host h1 {
+  margin: 0 0 0.45rem;
+  color: var(--or-texto);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  font-weight: 800;
 }
 
-.acoes-form {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 1.5rem;
-    button{
-        margin-left: 1rem;
-    }
+:host .descricao {
+  margin: 0;
+  color: var(--or-texto-suave);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
-.detalhes {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.25rem 2rem;
-    margin: 0;
+:host .cartao {
+  background: var(--or-superficie);
+  color: var(--or-texto);
+  border: 1px solid var(--or-linha);
+  border-radius: 18px;
+  padding: 1.75rem;
+  box-shadow: 0 12px 35px rgba(21, 40, 31, 0.045);
 }
 
-.detalhesObservacao{
-    display: grid;
-    grid-template-columns: repeat(1, 2fr);
-    gap: 1.25rem 2rem;
-    margin-top: 1.25rem;
+/* Botões */
+
+:host .botao {
+  min-height: 44px;
+  padding: 0.72rem 1.25rem;
+  border-radius: 11px;
+  font-weight: 700;
+  font-size: 0.925rem;
+  line-height: 1.25;
+
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
 }
 
-.detalhesInterno{
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    margin-left: 0.75rem;
+:host .botao-primario {
+  color: #fffaf3;
+  background: var(--or-terracota);
+  border-color: var(--or-terracota);
 }
 
-.detalhes dt,
-.detalhesObservacao dt{
-    margin-bottom: 0.25rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--texto-suave);
+:host .botao-primario:hover:not(:disabled) {
+  background: var(--or-terracota-hover);
+  border-color: var(--or-terracota-hover);
+  box-shadow: 0 6px 18px rgba(75, 57, 44, 0.14);
+  transform: translateY(-1px);
 }
 
-.detalhes dd,
-.detalhesObservacao dd{
-    margin: 0;
-    color: var(--tinta);
+:host .botao-secundario {
+  color: var(--or-texto);
+  background: var(--or-superficie);
+  border: 1px solid var(--or-linha);
 }
 
-.modalAlterarSenha {
-    position: absolute;
-    top: 0;
-    left: 0;
+:host .botao-secundario:hover:not(:disabled) {
+  color: var(--or-texto);
+  background: var(--or-hover);
+  border-color: var(--or-dourado);
+}
+
+:host .botao-cancelar {
+  color: #fff;
+  background: #a43f40;
+  border-color: #a43f40;
+}
+
+:host .botao-cancelar:hover:not(:disabled) {
+  background: #852f35;
+}
+
+:host .botao:focus-visible,
+:host .acao-icone:focus-visible,
+:host input:focus-visible {
+  outline: 3px solid var(--or-dourado);
+  outline-offset: 3px;
+}
+
+:host .botao-atualizar {
+  margin-right: 0;
+}
+
+/* Tabela de usuários */
+
+:host .tabela-wrap {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-color: var(--or-linha) transparent;
+}
+
+:host table {
+  width: 100%;
+  min-width: 810px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+:host thead {
+  background: var(--or-hover);
+}
+
+:host thead th {
+  padding: 1rem 0.9rem;
+  border-bottom: 1px solid var(--or-linha);
+  color: var(--or-texto-suave);
+  font-size: 0.79rem;
+  letter-spacing: 0.035em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+:host thead th:first-child {
+  border-radius: 9px 0 0 0;
+}
+
+:host thead th:last-child {
+  border-radius: 0 9px 0 0;
+}
+
+:host tbody th,
+:host tbody td {
+  padding: 1.08rem 0.9rem;
+  border-bottom: 1px solid var(--or-linha);
+  color: var(--or-texto);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: left;
+  vertical-align: middle;
+}
+
+:host tbody th.nome-usuario {
+  font-weight: 750;
+  min-width: 140px;
+}
+
+:host tbody tr:last-child td,
+:host tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+:host tbody tr:hover {
+  background: var(--or-hover);
+}
+
+:host .email-usuario {
+  overflow-wrap: anywhere;
+  min-width: 230px;
+}
+
+:host .coluna-acoes-titulo {
+  text-align: right;
+}
+
+/* Perfil e status */
+
+:host .perfil-chip,
+:host .status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.66rem;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 750;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+:host .perfil-chip {
+  background: var(--or-hover);
+  border: 1px solid var(--or-linha);
+  color: var(--or-texto);
+}
+
+:host .perfil-chip.perfil-adm {
+  border-color: var(--or-dourado);
+  background: color-mix(
+    in srgb,
+    var(--or-dourado) 19%,
+    var(--or-superficie)
+  );
+}
+
+:host .status-chip {
+  color: #1f6945;
+  background: #e0f3e5;
+}
+
+:host .status-chip.status-inativo {
+  color: #923939;
+  background: #f9e4e1;
+}
+
+:host .status-chip .fa {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+/* Ações da tabela */
+
+:host .coluna-acao {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+:host .acao-icone {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--or-texto);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+:host .acao-icone:hover {
+  background: var(--or-hover);
+  border-color: var(--or-linha);
+  transform: translateY(-1px);
+}
+
+/* Formulários */
+
+:host .grade-campos {
+  gap: 1.35rem 1.5rem;
+}
+
+:host .campo label {
+  color: var(--or-texto);
+  font-weight: 650;
+}
+
+:host .campo {
+  gap: 0.5rem;
+}
+
+:host input:not([type='checkbox']):not([type='radio']),
+:host select {
+  min-height: 45px;
+  border-radius: 10px;
+  background: var(--or-superficie);
+  color: var(--or-texto);
+  border: 1px solid var(--or-linha);
+  padding: 0.7rem 0.9rem;
+}
+
+:host input::placeholder {
+  color: var(--or-texto-suave);
+  opacity: 0.75;
+}
+
+:host .campo-erro input {
+  border-color: #bf5654;
+}
+
+:host .erro-campo {
+  color: #b23f3e;
+}
+
+:host .formEdicaoPerfil {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  line-height: 1.4;
+  min-height: 31px;
+}
+
+:host .formEdicaoPerfil input {
+  accent-color: var(--or-terracota);
+}
+
+:host .formEdicaoPerfil label {
+  cursor: pointer;
+}
+
+:host .acoes-form {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+:host .acoes-form button {
+  margin: 0;
+}
+
+/* Detalhes do usuário */
+
+:host .detalhes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin: 0;
+}
+
+:host .detalhes > div {
+  background: var(--or-hover);
+  border: 1px solid var(--or-linha);
+  border-radius: 11px;
+  padding: 1rem 1.15rem;
+  min-width: 0;
+}
+
+:host .detalhesObservacao {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+:host .detalhesInterno {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-left: 0.75rem;
+}
+
+:host .detalhes dt,
+:host .detalhesObservacao dt {
+  margin-bottom: 0.35rem;
+  color: var(--or-texto-suave);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+:host .detalhes dd,
+:host .detalhesObservacao dd {
+  margin: 0;
+  color: var(--or-texto);
+  overflow-wrap: anywhere;
+}
+
+/* Modal de alteração de senha */
+
+:host .modalAlterarSenha {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(9, 24, 20, 0.68);
+}
+
+:host .modalAlterarSenha > .conteudo {
+  width: min(100%, 580px);
+  max-width: 580px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Avisos */
+
+:host .aviso {
+  border-radius: 10px;
+}
+
+:host .carregando {
+  color: var(--or-texto-suave);
+}
+
+/* Modo escuro */
+
+:host-context(html[data-openroute-tema='escuro'])
+.botao-primario {
+  color: #18362d;
+}
+
+:host-context(html[data-openroute-tema='escuro'])
+.status-chip {
+  color: #d5f7dd;
+  background: #285b42;
+}
+
+:host-context(html[data-openroute-tema='escuro'])
+.status-chip.status-inativo {
+  color: #ffe0d8;
+  background: #673d3d;
+}
+
+/* Responsividade */
+
+@media (max-width: 800px) {
+  :host .cabecalho-pagina {
+    align-items: flex-start;
+  }
+
+  :host .detalhes {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  :host .conteudo {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  :host .cabecalho-pagina {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  :host .cabecalho-pagina > div:last-child {
     width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    place-content: center;
-    .conteudo{
-        margin: auto auto;
-    }
+  }
+
+  :host .cabecalho-pagina > div:last-child .botao {
+    flex: 1 1 auto;
+  }
+
+  :host .cartao {
+    padding: 1rem;
+    border-radius: 13px;
+  }
+
+  :host .grade-campos {
+    grid-template-columns: 1fr;
+  }
+
+  :host .acoes-form .botao {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host .botao,
+  :host .acao-icone {
+    transition: none;
+  }
+
+  :host .botao-primario:hover:not(:disabled),
+  :host .acao-icone:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   PAINEL ADM — MELHORIAS DO MODO ESCURO
+   ========================================= */
+
+/* Card da tabela mais destacado do fundo */
+
+:host-context(html[data-openroute-tema='escuro'])
+.cartao {
+  background: #222c2b;
+  border-color: #43524c;
+
+  box-shadow:
+    0 18px 48px rgba(0, 0, 0, 0.18);
+}
+
+/* Cabeçalho da tabela com cor própria */
+
+:host-context(html[data-openroute-tema='escuro'])
+thead {
+  background: #32413c;
+}
+
+:host-context(html[data-openroute-tema='escuro'])
+thead th {
+  color: #e5d0ab;
+  border-bottom-color: #516058;
+}
+
+/* Linhas alternadas para facilitar a leitura */
+
+:host-context(html[data-openroute-tema='escuro'])
+tbody tr:nth-child(even) {
+  background: #293532;
+}
+
+/* Hover destacado sem ficar muito claro */
+
+:host-context(html[data-openroute-tema='escuro'])
+tbody tr:hover {
+  background: #354740;
+}
+
+/* Separações mais visíveis entre usuários */
+
+:host-context(html[data-openroute-tema='escuro'])
+tbody td,
+
+:host-context(html[data-openroute-tema='escuro'])
+tbody th {
+  border-bottom-color: #43524c;
+}
+
+/* Nome do usuário em primeiro plano */
+
+:host-context(html[data-openroute-tema='escuro'])
+.nome-usuario {
+  color: #f3eee5;
+}
+
+/* E-mail com um pouco menos de destaque */
+
+:host-context(html[data-openroute-tema='escuro'])
+.email-usuario {
+  color: #c6d2ca;
+}
+
+/* Botão principal bege com texto escuro */
+
+:host-context(html[data-openroute-tema='escuro'])
+.botao-primario {
+  background: #d7bb90;
+  border-color: #d7bb90;
+  color: #18211d;
+}
+
+:host-context(html[data-openroute-tema='escuro'])
+.botao-primario {
+  background: #b94e39;
+  border-color: #b94e39;
+  color: #fffaf3;
+}
+
+/* Áreas individuais da tela de detalhes */
+
+:host-context(html[data-openroute-tema='escuro'])
+.botao-primario:hover:not(:disabled) {
+  background: #9f3d2b;
+  border-color: #9f3d2b;
+  color: #fffaf3;
+}
+
+/* Ícones de edição e visualização */
+
+:host-context(html[data-openroute-tema='escuro'])
+.acao-icone {
+  color: #e5d0ab;
+}
+
+:host-context(html[data-openroute-tema='escuro'])
+.acao-icone:hover {
+  background: #354740;
+}
+
+/* Modal de alteração de senha */
+
+:host-context(html[data-openroute-tema='escuro'])
+.modalAlterarSenha {
+  background: rgba(0, 0, 0, 0.78);
 }

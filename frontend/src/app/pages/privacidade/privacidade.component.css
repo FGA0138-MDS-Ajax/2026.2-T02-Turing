@@ -1,89 +1,721 @@
-.meus-dados,
-.aviso-login {
-    margin-bottom: 1.25rem;
+
+/* =========================================
+   OPENROUTE — POLÍTICA DE PRIVACIDADE
+   ========================================= */
+
+:host {
+  --fundo: var(--or-fundo);
+  --superficie: var(--or-superficie);
+
+  --tinta: var(--or-texto);
+  --texto: var(--or-texto);
+  --texto-suave: var(--or-texto-suave);
+
+  --linha: var(--or-linha);
+
+  --acao: var(--or-terracota);
+  --acao-escura: var(--or-terracota-hover);
+
+  display: block;
+  min-height: 100vh;
+
+  background: var(--or-fundo);
+  color: var(--or-texto);
 }
 
+/* =========================================
+   ESTRUTURA GERAL
+   ========================================= */
+
+:host .conteudo {
+  width: min(100%, 1180px);
+  max-width: none;
+
+  margin: 0 auto;
+
+  padding:
+    clamp(2rem, 4vw, 3.8rem)
+    clamp(1rem, 3vw, 2.5rem)
+    5rem;
+}
+
+/* =========================================
+   CABEÇALHO DA PÁGINA
+   ========================================= */
+
+:host .cabecalho-pagina {
+  position: relative;
+  overflow: hidden;
+
+  margin-bottom: 1.6rem;
+  padding: clamp(1.6rem, 4vw, 2.8rem);
+
+  background: linear-gradient(
+    125deg,
+    var(--or-superficie),
+    var(--or-hover)
+  );
+
+  border: 1px solid var(--or-linha);
+  border-radius: 20px;
+}
+
+/* Detalhe decorativo discreto */
+
+:host .cabecalho-pagina::after {
+  content: '';
+
+  position: absolute;
+
+  width: 190px;
+  height: 190px;
+
+  right: -70px;
+  top: -100px;
+
+  border: 35px solid var(--or-dourado);
+  border-radius: 50%;
+
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+:host .cabecalho-pagina h1 {
+  position: relative;
+  z-index: 1;
+
+  margin: 0 0 0.8rem;
+
+  color: var(--or-texto);
+
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+
+:host .cabecalho-pagina .descricao {
+  position: relative;
+  z-index: 1;
+
+  max-width: 70ch;
+  margin: 0;
+
+  color: var(--or-texto-suave);
+
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   CARTÕES
+   ========================================= */
+
+:host .cartao {
+  padding: clamp(1.4rem, 3vw, 2.3rem);
+
+  background: var(--or-superficie);
+  color: var(--or-texto);
+
+  border: 1px solid var(--or-linha);
+  border-radius: 18px;
+
+  box-shadow: 0 12px 36px rgba(20, 35, 28, 0.045);
+}
+
+:host .meus-dados,
+:host .aviso-login {
+  margin-bottom: 1.5rem;
+}
+
+:host .cartao + .cartao {
+  margin-top: 1.5rem;
+}
+
+/* =========================================
+   BOTÕES
+   ========================================= */
+
+:host .botao {
+  min-height: 45px;
+  padding: 0.75rem 1.3rem;
+
+  border-radius: 11px;
+
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+/* Botão principal: terracota */
+
+:host .botao-primario {
+  background: #b94e39;
+  border: 1px solid #b94e39;
+  color: #fffaf3;
+}
+
+:host .botao-primario:hover:not(:disabled) {
+  background: #9f3d2b;
+  border-color: #9f3d2b;
+
+  transform: translateY(-1px);
+}
+
+/* Botão secundário */
+
+:host .botao-secundario {
+  background: var(--or-superficie);
+  color: var(--or-texto);
+
+  border: 1px solid var(--or-linha);
+}
+
+:host .botao-secundario:hover:not(:disabled) {
+  background: var(--or-hover);
+  border-color: var(--or-dourado);
+}
+
+/* Exclusão de conta continua vermelha */
+
+:host .botao-cancelar {
+  background: #a93d40;
+  color: #ffffff;
+  border: 1px solid #a93d40;
+}
+
+:host .botao-cancelar:hover:not(:disabled) {
+  background: #8f3033;
+  border-color: #8f3033;
+}
+
+/* Acessibilidade */
+
+:host .botao:focus-visible,
+:host input:focus-visible,
+:host a:focus-visible {
+  outline: 3px solid var(--or-dourado);
+  outline-offset: 3px;
+}
+
+:host .botao:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   AVISO PARA USUÁRIO NÃO LOGADO
+   ========================================= */
+
+:host .aviso-login {
+  position: relative;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+
+  flex-wrap: wrap;
+
+  padding: 1.5rem 2rem;
+
+  border-left: 4px solid var(--or-dourado);
+}
+
+:host .aviso-login p {
+  margin: 0;
+
+  color: var(--or-texto);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+   ÁREA "MEUS DADOS"
+   ========================================= */
+
+:host .meus-dados > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  margin: 0 0 1.6rem;
+
+  color: var(--or-texto);
+
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+:host .meus-dados > h2::before {
+  content: '';
+
+  display: block;
+
+  width: 5px;
+  height: 26px;
+
+  flex-shrink: 0;
+
+  border-radius: 5px;
+  background: var(--or-terracota);
+}
+
+/* =========================================
+   AÇÕES SOBRE OS DADOS
+   ========================================= */
+
+:host .acao-titular {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  flex-wrap: wrap;
+  gap: 1.5rem;
+
+  padding: 1.6rem;
+
+  background: var(--or-hover);
+
+  border: 1px solid var(--or-linha);
+  border-radius: 13px;
+}
+
+/* Espaço entre exportação e exclusão */
+
+:host .acao-titular + .acao-titular {
+  margin-top: 1.25rem;
+}
+
+:host .acao-titular > div {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+:host .acao-titular h3 {
+  margin: 0 0 0.45rem;
+
+  color: var(--or-texto);
+
+  font-size: 1.05rem;
+  font-weight: 750;
+}
+
+:host .acao-titular p {
+  max-width: 75ch;
+  margin: 0;
+
+  color: var(--or-texto-suave);
+
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   EXCLUSÃO DE CONTA
+   ========================================= */
+
+:host .acao-perigo {
+  align-items: flex-start;
+
+  background: #fff3f0;
+  border-color: #e9b6b1;
+}
+
+:host .acao-perigo h3 {
+  color: #992f35;
+}
+
+:host .acao-perigo p {
+  color: #684b4a;
+}
+
+:host .ocupa-largura {
+  width: 100%;
+  flex: 1;
+}
+
+:host .form-exclusao {
+  display: grid;
+  gap: 1.2rem;
+
+  max-width: 480px;
+  margin-top: 1.5rem;
+}
+
+:host .campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+:host .campo label {
+  color: var(--or-texto);
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+:host .form-exclusao input[type='password'] {
+  width: 100%;
+  min-height: 45px;
+
+  padding: 0.7rem 0.9rem;
+
+  background: var(--or-superficie);
+  color: var(--or-texto);
+
+  border: 1px solid var(--or-linha);
+  border-radius: 10px;
+
+  font: inherit;
+}
+
+:host .campo-erro input[type='password'] {
+  border-color: #b44343;
+}
+
+/* Checkbox */
+
+:host .campo .rotulo-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  font-size: 0.87rem;
+  line-height: 1.6;
+
+  cursor: pointer;
+}
+
+:host .rotulo-checkbox input {
+  flex-shrink: 0;
+
+  width: 18px;
+  height: 18px;
+
+  margin-top: 0.2rem;
+
+  accent-color: #a93d40;
+  cursor: pointer;
+}
+
+:host .erro-campo {
+  color: #b44343;
+  font-size: 0.8rem;
+}
+
+/* =========================================
+   TEXTO DA POLÍTICA
+   ========================================= */
+
+:host .politica {
+  padding:
+    clamp(1.5rem, 4vw, 3rem)
+    clamp(1.4rem, 5vw, 3.5rem);
+}
+
+/* Títulos numerados */
+
+:host .politica h2 {
+  display: block;
+
+  margin: 2.6rem 0 1rem;
+  padding: 0.85rem 1.1rem;
+
+  background: var(--or-hover);
+
+  border-left: 4px solid var(--or-dourado);
+  border-radius: 0 10px 10px 0;
+
+  color: var(--or-texto);
+
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+/* Primeiro título sem espaço superior excessivo */
+
+:host .politica h2:first-child {
+  margin-top: 0;
+}
+
+/* Parágrafos */
+
+:host .politica p {
+  max-width: 90ch;
+
+  margin: 0.95rem 0;
+
+  color: var(--or-texto);
+
+  font-size: 0.96rem;
+  line-height: 1.85;
+}
+
+/* Listas */
+
+:host .politica ul {
+  max-width: 90ch;
+
+  margin: 1rem 0 1.5rem;
+  padding-left: 1.5rem;
+}
+
+:host .politica li {
+  padding-left: 0.3rem;
+
+  color: var(--or-texto);
+
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+:host .politica li + li {
+  margin-top: 0.75rem;
+}
+
+:host .politica li::marker {
+  color: var(--or-terracota);
+}
+
+:host .politica strong {
+  font-weight: 750;
+  color: var(--or-texto);
+}
+
+/* =========================================
+   NOTAS E LINKS
+   ========================================= */
+
+:host .nota {
+  margin: 1.5rem 0 0;
+
+  color: var(--or-texto-suave);
+
+  font-size: 0.87rem;
+  line-height: 1.7;
+}
+
+:host .politica .nota {
+  max-width: none;
+
+  margin-top: 2.5rem;
+  padding-top: 1.3rem;
+
+  border-top: 1px solid var(--or-linha);
+
+  color: var(--or-texto-suave);
+  font-size: 0.87rem;
+}
+
+:host .nota a {
+  color: var(--or-terracota);
+  font-weight: 750;
+  text-underline-offset: 3px;
+}
+
+:host .nota a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* =========================================
+   AVISOS DE SUCESSO E ERRO
+   ========================================= */
+
+:host .aviso {
+  padding: 1rem 1.2rem;
+
+  border-radius: 11px;
+
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+:host .aviso-sucesso {
+  background: #e6f4ea;
+  color: #205c39;
+  border-color: #afd6b9;
+}
+
+:host .aviso-erro {
+  background: #fff0ee;
+  color: #963437;
+  border-color: #edb6b3;
+}
+
+/* =========================================
+   MODO ESCURO
+   ========================================= */
+
+:host-context(html[data-openroute-tema='escuro'])
+.cartao {
+  background: #222c2b;
+  border-color: #43524c;
+
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.15);
+}
+
+:host-context(html[data-openroute-tema='escuro'])
+.cabecalho-pagina {
+  background: linear-gradient(
+    125deg,
+    #222c2b,
+    #293532
+  );
+
+  border-color: #43524c;
+}
+
+:host-context(html[data-openroute-tema='escuro'])
 .acao-titular {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 1rem;
-    padding: 1rem 0;
-    border-top: 1px solid var(--linha);
+  background: #293532;
+  border-color: #43524c;
 }
 
-.acao-titular h3 {
-    margin: 0 0 0.25rem;
-    font-size: 0.95rem;
+/* Zona de exclusão: vermelho escuro discreto */
+
+:host-context(html[data-openroute-tema='escuro'])
+.acao-perigo {
+  background: #302727;
+  border-color: #76504d;
 }
 
-.acao-titular p {
-    margin: 0;
-    max-width: 65ch;
-    color: var(--texto-suave);
-    font-size: 0.9rem;
-}
-
+:host-context(html[data-openroute-tema='escuro'])
 .acao-perigo h3 {
-    color: var(--perigo);
+  color: #f0aaa1;
 }
 
-.ocupa-largura {
-    flex: 1;
+:host-context(html[data-openroute-tema='escuro'])
+.acao-perigo p {
+  color: #e0c6c1;
 }
 
-.form-exclusao {
-    display: grid;
-    gap: 0.9rem;
-    max-width: 360px;
-    margin-top: 1rem;
+:host-context(html[data-openroute-tema='escuro'])
+.acao-perigo .campo label {
+  color: #f3eee5;
 }
 
-.campo .rotulo-checkbox {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 400;
-    cursor: pointer;
-}
+/* Títulos da política destacados */
 
-.aviso-login {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-}
-
-.aviso-login p {
-    margin: 0;
-}
-
+:host-context(html[data-openroute-tema='escuro'])
 .politica h2 {
-    margin-top: 1.5rem;
+  background: #32413c;
+  color: #f3eee5;
+
+  border-left-color: #d7bb90;
 }
 
-.politica h2:first-child {
-    margin-top: 0;
+/* Links com contraste */
+
+:host-context(html[data-openroute-tema='escuro'])
+.nota a {
+  color: #e8b592;
 }
 
-.politica p,
-.politica li {
-    color: var(--texto);
-    font-size: 0.95rem;
+/* Botões mantêm a cor terracota */
+
+:host-context(html[data-openroute-tema='escuro'])
+.botao-primario {
+  background: #b94e39;
+  border-color: #b94e39;
+  color: #fffaf3;
 }
 
-.politica ul {
-    padding-left: 1.25rem;
+:host-context(html[data-openroute-tema='escuro'])
+.botao-primario:hover:not(:disabled) {
+  background: #9f3d2b;
+  border-color: #9f3d2b;
 }
 
-.politica li + li {
-    margin-top: 0.35rem;
+/* Avisos no modo escuro */
+
+:host-context(html[data-openroute-tema='escuro'])
+.aviso-sucesso {
+  background: #254936;
+  color: #d3f4de;
+  border-color: #477457;
 }
 
-.nota {
-    margin: 1rem 0 0;
-    color: var(--texto-suave);
-    font-size: 0.85rem;
+:host-context(html[data-openroute-tema='escuro'])
+.aviso-erro {
+  background: #4a2d2e;
+  color: #ffceca;
+  border-color: #865657;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+
+@media (max-width: 720px) {
+  :host .conteudo {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  :host .cabecalho-pagina {
+    padding: 1.6rem;
+  }
+
+  :host .cartao {
+    padding: 1.35rem;
+  }
+
+  :host .politica {
+    padding: 1.5rem;
+  }
+
+  :host .acao-titular {
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 1.2rem;
+  }
+
+  :host .acao-titular .botao {
+    width: 100%;
+  }
+
+  :host .aviso-login {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  :host .aviso-login .botao {
+    width: 100%;
+  }
+
+  :host .politica h2 {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  :host .cabecalho-pagina h1 {
+    font-size: 1.9rem;
+  }
+
+  :host .politica li,
+  :host .politica p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host .botao {
+    transition: none;
+  }
+
+  :host .botao:hover:not(:disabled) {
+    transform: none;
+  }
 }

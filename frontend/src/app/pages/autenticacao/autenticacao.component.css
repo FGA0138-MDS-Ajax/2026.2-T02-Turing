@@ -1,22 +1,666 @@
-.acoes-form {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 1.5rem;
-    button{
-        margin-left: 1rem;
-    }
-}
-/* LGPD (C08.1): aceite da politica de privacidade */
-.campo .rotulo-aceite {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-    font-weight: 400;
-    line-height: 1.4;
-    cursor: pointer;
+
+/* =========================================
+   OPENROUTE — AUTENTICAÇÃO
+   ========================================= */
+
+:host {
+  --fundo: var(--or-fundo);
+  --superficie: var(--or-superficie);
+  --tinta: var(--or-texto);
+  --texto: var(--or-texto);
+  --texto-suave: var(--or-texto-suave);
+  --linha: var(--or-linha);
+  --acao: var(--or-terracota);
+  --acao-escura: var(--or-terracota-hover);
+
+  --auth-lateral: #163d32;
+  --auth-lateral-texto: #fff7eb;
+  --auth-lateral-suave: #d5e0d6;
+  --auth-campo-fundo: #ffffff;
+  --auth-card: var(--or-superficie);
+
+  display: block;
+  min-height: 100vh;
+  background: var(--or-fundo);
+  color: var(--or-texto);
 }
 
-.rotulo-aceite input[type='checkbox'] {
-    flex-shrink: 0;
-    margin-top: 0.15rem;
+/* =========================================
+   ESTRUTURA
+   ========================================= */
+
+.auth-pagina {
+  width: 100%;
+  min-height: calc(100vh - 86px);
+  padding: clamp(2rem, 5vw, 4rem) 1.5rem;
+  background: var(--or-fundo);
+}
+
+.auth-layout {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.92fr)
+    minmax(0, 1.08fr);
+
+  align-items: stretch;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.auth-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.auth-formulario {
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+}
+
+/* =========================================
+   ÁREA DE APRESENTAÇÃO
+   ========================================= */
+
+.auth-apresentacao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+
+  min-height: 560px;
+  padding: clamp(2rem, 4vw, 3rem);
+
+  background: var(--auth-lateral);
+  color: var(--auth-lateral-texto);
+
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 24px;
+}
+
+.auth-etiqueta-lateral {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(236, 220, 186, 0.33);
+  border-radius: 100px;
+
+  color: #edc88c;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.auth-apresentacao-texto {
+  position: relative;
+  z-index: 2;
+  margin-top: 1.5rem;
+}
+
+.auth-apresentacao h1 {
+  max-width: 460px;
+  margin: 0 0 1.3rem;
+
+  font-size: clamp(2.7rem, 4.3vw, 4.2rem);
+  font-weight: 850;
+  line-height: 1.07;
+  letter-spacing: -0.06em;
+
+  color: var(--auth-lateral-texto);
+}
+
+.auth-apresentacao-texto p {
+  max-width: 350px;
+  margin: 0;
+
+  color: var(--auth-lateral-suave);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.auth-rodape-lateral {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+
+  max-width: 350px;
+
+  color: var(--auth-lateral-suave);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.auth-sinal {
+  flex-shrink: 0;
+
+  width: 9px;
+  height: 9px;
+  margin-top: 0.3rem;
+
+  border-radius: 50%;
+  background: #e6b76f;
+}
+
+/* =========================================
+   DECORAÇÃO DE MAPA
+   ========================================= */
+
+.auth-ilustracao {
+  position: absolute;
+  right: -60px;
+  bottom: 55px;
+
+  width: 340px;
+  height: 260px;
+
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.auth-circulo {
+  position: absolute;
+  inset: 10px 0 0 40px;
+
+  border: 1px solid rgba(255, 249, 232, 0.14);
+  border-radius: 50%;
+  transform: rotate(-18deg);
+}
+
+.auth-circulo::before,
+.auth-circulo::after {
+  content: '';
+  position: absolute;
+  border: 1px solid rgba(255, 249, 232, 0.1);
+  border-radius: 50%;
+}
+
+.auth-circulo::before {
+  inset: 25px;
+}
+
+.auth-circulo::after {
+  inset: 55px;
+}
+
+.auth-trajeto {
+  position: absolute;
+  left: 105px;
+  top: 75px;
+
+  width: 155px;
+  height: 105px;
+
+  border-left: 5px dashed #eac58e;
+  border-bottom: 5px dashed #eac58e;
+  border-radius: 0 0 0 50px;
+
+  transform: rotate(-20deg);
+}
+
+.auth-ponto {
+  position: absolute;
+  z-index: 1;
+
+  width: 17px;
+  height: 17px;
+
+  background: #e4ad65;
+  border: 4px solid #fff2dc;
+  border-radius: 50%;
+
+  box-shadow: 0 0 0 7px rgba(228, 173, 101, 0.15);
+}
+
+.auth-ponto-inicio {
+  left: 95px;
+  top: 60px;
+}
+
+.auth-ponto-meio {
+  left: 134px;
+  top: 173px;
+}
+
+.auth-ponto-fim {
+  left: 259px;
+  top: 139px;
+  background: #c65b42;
+}
+
+/* =========================================
+   CABEÇALHO DO FORMULÁRIO
+   ========================================= */
+
+.auth-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.auth-mini-titulo {
+  color: var(--or-terracota);
+  font-size: 0.74rem;
+  font-weight: 850;
+  letter-spacing: 0.1em;
+}
+
+.auth-alternar {
+  min-height: 40px;
+  padding: 0.55rem 1rem;
+
+  background: transparent;
+  color: var(--or-texto);
+
+  border: 1px solid var(--or-linha);
+  border-radius: 10px;
+
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.auth-alternar:hover:not(:disabled) {
+  background: var(--or-hover);
+  border-color: var(--or-dourado);
+}
+
+.auth-formulario h2 {
+  margin: 0 0 0.65rem;
+
+  color: var(--or-texto);
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+}
+
+.auth-descricao {
+  max-width: 430px;
+  margin: 0 0 1.8rem;
+
+  color: var(--or-texto-suave);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+   CARTÃO E FORMULÁRIOS
+   ========================================= */
+
+.auth-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+
+  padding: clamp(1.3rem, 3vw, 2rem);
+
+  background: var(--auth-card);
+  border: 1px solid var(--or-linha);
+  border-radius: 18px;
+
+  box-shadow: 0 14px 40px rgba(20, 30, 25, 0.055);
+}
+
+.auth-grade-cadastro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.auth-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.auth-campo label {
+  color: var(--or-texto);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.auth-opcional {
+  color: var(--or-texto-suave);
+  font-size: 0.76rem;
+  font-weight: 400;
+}
+
+.auth-formulario .auth-campo
+input:not([type='checkbox']):not([type='radio']) {
+  width: 100%;
+  min-height: 49px;
+
+  padding: 0.78rem 0.9rem;
+
+  background: var(--auth-campo-fundo);
+  color: var(--or-texto);
+
+  border: 1px solid var(--or-linha);
+  border-radius: 10px;
+
+  font: inherit;
+  font-size: 0.94rem;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.auth-campo input::placeholder {
+  color: var(--or-texto-suave);
+  opacity: 0.75;
+}
+
+.auth-formulario .auth-campo
+input:not([type='checkbox']):focus {
+  border-color: var(--or-dourado);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(216, 171, 92, 0.18);
+}
+
+.auth-formulario .auth-campo-erro
+input:not([type='checkbox']) {
+  border-color: #c65b55;
+}
+
+.auth-campo .erro-campo {
+  color: #b94e39;
+  font-size: 0.77rem;
+  line-height: 1.4;
+}
+
+/* =========================================
+   BOTÃO PRINCIPAL — TERRACOTA
+   ========================================= */
+
+.auth-formulario .auth-botao {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+
+  margin-top: 0.35rem;
+  padding: 0.8rem 1.2rem;
+
+  background: #b94e39;
+  color: #fffaf3;
+  border: 1px solid #b94e39;
+  border-radius: 11px;
+
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.auth-formulario .auth-botao:hover:not(:disabled) {
+  background: #9f3d2b;
+  border-color: #9f3d2b;
+
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(80, 33, 22, 0.16);
+}
+
+.auth-formulario .auth-botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-ajuda {
+  margin: 1.5rem 0 0;
+
+  color: var(--or-texto-suave);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.auth-link {
+  padding: 0;
+  margin-left: 0.3rem;
+
+  background: none;
+  border: none;
+
+  color: var(--or-terracota);
+  font: inherit;
+  font-weight: 750;
+  text-decoration: underline;
+
+  cursor: pointer;
+}
+
+.auth-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* =========================================
+   ACEITE DA LGPD
+   ========================================= */
+
+.auth-aceite {
+  padding: 1rem;
+
+  border: 1px solid var(--or-linha);
+  border-radius: 11px;
+  background: var(--or-hover);
+}
+
+.auth-aceite-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  color: var(--or-texto);
+  font-size: 0.83rem;
+  line-height: 1.6;
+
+  cursor: pointer;
+}
+
+.auth-aceite-label input[type='checkbox'] {
+  flex: 0 0 auto;
+
+  width: 18px;
+  height: 18px;
+  margin-top: 0.18rem;
+
+  accent-color: #b94e39;
+  cursor: pointer;
+}
+
+.auth-aceite a,
+.auth-privacidade {
+  color: var(--or-terracota);
+  font-weight: 750;
+  text-underline-offset: 3px;
+}
+
+.auth-aceite-erro {
+  border-color: #c65b55;
+}
+
+.auth-aceite .erro-campo {
+  display: block;
+  margin-top: 0.6rem;
+
+  color: #b94e39;
+  font-size: 0.78rem;
+}
+
+/* =========================================
+   AVISOS E USUÁRIO LOGADO
+   ========================================= */
+
+.auth-aviso {
+  width: min(100%, 1180px);
+  margin: 0 auto 1.25rem;
+}
+
+.auth-logado p {
+  margin: 0;
+  color: var(--or-texto-suave);
+}
+
+.auth-logado .auth-privacidade {
+  align-self: center;
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   MODO ESCURO
+   ========================================= */
+
+:host-context(html[data-openroute-tema='escuro']) {
+  --auth-lateral: #202c29;
+  --auth-lateral-texto: #f3eee5;
+  --auth-lateral-suave: #b7c1bc;
+  --auth-campo-fundo: #1b2522;
+  --auth-card: #222c2b;
+}
+
+:host-context(html[data-openroute-tema='escuro'])
+.auth-cartao {
+  border-color: #43524c;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.15);
+}
+
+:host-context(html[data-openroute-tema='escuro'])
+.auth-apresentacao {
+  border-color: #43524c;
+}
+
+:host-context(html[data-openroute-tema='escuro'])
+.auth-mini-titulo,
+:host-context(html[data-openroute-tema='escuro'])
+.auth-link,
+:host-context(html[data-openroute-tema='escuro'])
+.auth-aceite a,
+:host-context(html[data-openroute-tema='escuro'])
+.auth-privacidade {
+  color: #e5b98d;
+}
+
+:host-context(html[data-openroute-tema='escuro'])
+.auth-aceite {
+  background: #293532;
+  border-color: #43524c;
+}
+
+:host-context(html[data-openroute-tema='escuro'])
+.auth-campo .erro-campo,
+:host-context(html[data-openroute-tema='escuro'])
+.auth-aceite .erro-campo {
+  color: #f0a89e;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+
+@media (max-width: 950px) {
+  .auth-layout {
+    gap: 1.5rem;
+  }
+
+  .auth-apresentacao {
+    min-height: 520px;
+    padding: 2rem;
+  }
+
+  .auth-apresentacao h1 {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+  }
+
+  .auth-grade-cadastro {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .auth-pagina {
+    padding: 1.25rem 1rem 3rem;
+  }
+
+  .auth-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .auth-apresentacao {
+    min-height: auto;
+    padding: 1.6rem;
+    border-radius: 16px;
+  }
+
+  .auth-apresentacao h1 {
+    max-width: 450px;
+    font-size: 2.2rem;
+  }
+
+  .auth-apresentacao-texto p {
+    max-width: 450px;
+  }
+
+  .auth-ilustracao,
+  .auth-rodape-lateral {
+    display: none;
+  }
+
+  .auth-area {
+    display: block;
+  }
+
+  .auth-formulario {
+    max-width: none;
+  }
+
+  .auth-grade-cadastro {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .auth-formulario h2 {
+    font-size: 1.9rem;
+  }
+
+  .auth-cartao {
+    padding: 1.2rem;
+  }
+
+  .auth-topo {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-formulario .auth-botao,
+  .auth-campo input {
+    transition: none;
+  }
+
+  .auth-formulario .auth-botao:hover:not(:disabled) {
+    transform: none;
+  }
 }

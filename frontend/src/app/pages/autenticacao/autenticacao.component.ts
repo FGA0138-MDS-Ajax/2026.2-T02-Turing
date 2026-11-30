@@ -22,7 +22,7 @@ type ErrosFormCadastro = Partial<Record<keyof UsuarioCreateRequest, string>>;
     selector: 'app-autenticacao',
     imports: [CommonModule, FormsModule, NavbarComponent, RouterLink],
     templateUrl: './autenticacao.component.html',
-    styleUrls: ['./autenticacao.component.css', '../../shared/painel-base.css']
+    styleUrls: ['../../shared/painel-base.css', './autenticacao.component.css']
 })
 export class AutenticacaoComponent {
     public abaAtiva: Aba = 'login-usuario';

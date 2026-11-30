@@ -20,7 +20,7 @@ type ErrosFormCadastro = Partial<Record<keyof UsuarioCreateRequest, string>>;
     selector: 'app-painel-adm',
     imports: [CommonModule, FormsModule, NavbarComponent],
     templateUrl: './painel-adm.component.html',
-    styleUrls: ['./painel-adm.component.css', '../../shared/painel-base.css']
+    styleUrls: ['../../shared/painel-base.css', './painel-adm.component.css']
 })
 export class PainelAdmComponent implements OnInit{
 

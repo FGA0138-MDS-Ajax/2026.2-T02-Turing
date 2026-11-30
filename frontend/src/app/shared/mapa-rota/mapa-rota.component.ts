@@ -34,19 +34,23 @@ import {
   styles: [`
     :host {
       display: block;
+      min-width: 0;
     }
 
     .mapa {
       width: 100%;
-      height: 400px;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      height: 490px;
+      min-height: 320px;
+      border: 1px solid var(--or-linha, #e1d6c7);
+      border-radius: 12px;
+      background: var(--or-mapa, #e4d1b3);
+      overflow: hidden;
       z-index: 0;
     }
 
     @media (max-width: 640px) {
       .mapa {
-        height: 300px;
+        height: 340px;
       }
     }
   `]
@@ -174,7 +178,7 @@ export class MapaRotaComponent
 
       // Usa a geometria viária retornada pelo backend.
       L.polyline(trajeto, {
-        color: '#0f766e',
+        color: '#b94e39',
         weight: 4,
         opacity: 0.85,
         dashArray: this.geometriaAproximada
@@ -198,7 +202,7 @@ export class MapaRotaComponent
 
       if (percurso.length >= 2) {
         L.polyline(percurso, {
-          color: '#0f766e',
+          color: '#b94e39',
           weight: 4,
           opacity: 0.65,
           dashArray: '6 8'
@@ -286,32 +290,31 @@ export class MapaRotaComponent
     ehOrigem: boolean
   ): L.DivIcon {
 
-    // Azul-escuro para a origem.
-    // Verde para as entregas.
+    // Verde profundo para a origem; terracota para as entregas.
     const cor = ehOrigem
-      ? '#0f172a'
-      : '#0f766e';
+      ? '#133f33'
+      : '#b94e39';
 
     const estilo = [
-      'width:28px',
-      'height:28px',
+      'width:32px',
+      'height:32px',
       'border-radius:50%',
       `background:${cor}`,
       'color:#ffffff',
       'border:2px solid #ffffff',
-      'box-shadow:0 1px 4px rgba(0,0,0,.35)',
+      'box-shadow:0 3px 10px rgba(0,0,0,.27)',
       'display:flex',
       'align-items:center',
       'justify-content:center',
-      'font:600 13px system-ui,sans-serif'
+      'font:700 13px system-ui,sans-serif'
     ].join(';');
 
     return L.divIcon({
       className: '',
       html: `<div style="${estilo}">${rotulo}</div>`,
-      iconSize: [28, 28],
-      iconAnchor: [14, 14],
-      popupAnchor: [0, -14]
+      iconSize: [32, 32],
+      iconAnchor: [16, 16],
+      popupAnchor: [0, -16]
     });
   }
 }

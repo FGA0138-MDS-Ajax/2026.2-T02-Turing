@@ -1,11 +1,15 @@
 
 @import 'leaflet/dist/leaflet.css';
 
-/* Paleta padrão: modo claro */
+/* =========================================
+   OPENROUTE — MODO CLARO
+   ========================================= */
 
 :root {
   --or-fundo: #f7efe2;
+  --or-navbar: #f7efe2;
   --or-superficie: #fffaf3;
+
   --or-texto: #133f33;
   --or-texto-suave: #4d665c;
   --or-linha: #e1d6c7;
@@ -22,28 +26,51 @@
   color-scheme: light;
 }
 
-/* Paleta para modo escuro */
+/* =========================================
+   OPENROUTE — MODO ESCURO
+   Grafite + verde acinzentado + bege
+   ========================================= */
 
 html[data-openroute-tema='escuro'] {
-  --or-fundo: #102b23;
-  --or-superficie: #1a3b31;
-  --or-texto: #f8f1e6;
-  --or-texto-suave: #ccd8ce;
-  --or-linha: #456257;
+  /* Fundo geral: quase preto */
+  --or-fundo: #141a1a;
 
-  --or-dourado: #e8bd70;
+  /* Navbar: um pouco mais clara */
+  --or-navbar: #1b2522;
+
+  /* Cards, formulários e tabelas */
+  --or-superficie: #222c2b;
+
+  /* Textos */
+  --or-texto: #f3eee5;
+  --or-texto-suave: #b7c1bc;
+
+  /* Bordas e separações */
+  --or-linha: #43524c;
+
+  /* Destaques */
+  --or-dourado: #d7bb90;
+
+  /* Mantemos os nomes das variáveis
+     para não alterar outros componentes.
+      */
   --or-terracota: #b94e39;
-  --or-terracota-hover: #a4402e;
-  --or-hover: #294c40;
+  --or-terracota-hover: #9f3d2b;
 
-  --or-decoracao: #193a30;
-  --or-mapa: #35564a;
-  --or-rua: #698175;
+  /* Áreas secundárias e hover */
+  --or-hover: #32413c;
+
+  /* Decoração da Home */
+  --or-decoracao: #1e2926;
+  --or-mapa: #32413c;
+  --or-rua: #51655a;
 
   color-scheme: dark;
 }
 
-/* Configurações gerais */
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+   ========================================= */
 
 *,
 *::before,
@@ -59,28 +86,122 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100vh;
+
   background: var(--or-fundo);
   color: var(--or-texto);
+
   font-family: 'Segoe UI', Arial, sans-serif;
 }
 
-/* Cores básicas dos painéis existentes no modo escuro */
+/* =========================================
+   PAINÉIS NO MODO ESCURO
+   ========================================= */
 
 html[data-openroute-tema='escuro'] app-autenticacao,
 html[data-openroute-tema='escuro'] app-painel-adm,
-html[data-openroute-tema='escuro'] app-painel-motorista {
-  --fundo: #102b23;
-  --superficie: #1a3b31;
-  --tinta: #f8f1e6;
-  --texto: #edf2e9;
-  --texto-suave: #c5d4ca;
-  --linha: #456257;
-  --acao: #e8bd70;
-  --acao-escura: #f2d08d;
+html[data-openroute-tema='escuro'] app-painel-motorista,
+html[data-openroute-tema='escuro'] app-privacidade {
+  --fundo: var(--or-fundo);
+  --superficie: var(--or-superficie);
+
+  --tinta: var(--or-texto);
+  --texto: var(--or-texto);
+  --texto-suave: var(--or-texto-suave);
+
+  --linha: var(--or-linha);
+
+  --acao: var(--or-terracota);
+  --acao-escura: var(--or-terracota-hover);
+
   --rota: #84c5a2;
 }
 
-/* Estilos antigos preservados para compatibilidade */
+/* Botões principais dos painéis
+   que ainda utilizam o CSS compartilhado */
+
+html[data-openroute-tema='escuro']
+:is(
+  app-autenticacao,
+  app-painel-motorista,
+  app-privacidade
+)
+.botao-primario {
+  background: var(--or-terracota);
+  color: #fffaf3;
+  border-color: var(--or-terracota);
+}
+
+html[data-openroute-tema='escuro']
+:is(
+  app-autenticacao,
+  app-painel-motorista,
+  app-privacidade
+)
+.botao-primario:hover:not(:disabled) {
+  background: var(--or-terracota-hover);
+}
+
+/* Botões secundários */
+
+html[data-openroute-tema='escuro']
+:is(
+  app-autenticacao,
+  app-painel-motorista,
+  app-privacidade
+)
+.botao-secundario {
+  background: var(--or-superficie);
+  color: var(--or-texto);
+  border-color: var(--or-linha);
+}
+
+html[data-openroute-tema='escuro']
+:is(
+  app-autenticacao,
+  app-painel-motorista,
+  app-privacidade
+)
+.botao-secundario:hover:not(:disabled) {
+  background: var(--or-hover);
+}
+
+/* Campos de formulário */
+
+html[data-openroute-tema='escuro']
+:is(
+  app-autenticacao,
+  app-painel-motorista,
+  app-privacidade
+)
+input:not([type='checkbox']):not([type='radio']),
+
+html[data-openroute-tema='escuro']
+:is(
+  app-autenticacao,
+  app-painel-motorista,
+  app-privacidade
+)
+select {
+  background: var(--or-superficie);
+  color: var(--or-texto);
+  border-color: var(--or-linha);
+}
+
+/* Evita linhas brancas muito fortes nas tabelas */
+
+html[data-openroute-tema='escuro']
+:is(
+  app-autenticacao,
+  app-painel-motorista,
+  app-privacidade
+)
+td {
+  border-color: var(--or-linha);
+}
+
+/* =========================================
+   ESTILOS ANTIGOS PRESERVADOS
+   ========================================= */
 
 .headerButton {
   user-select: none;
@@ -118,7 +239,9 @@ html[data-openroute-tema='escuro'] app-painel-motorista {
   background-color: rgb(214, 214, 214);
 }
 
-/* Acessibilidade */
+/* =========================================
+   ACESSIBILIDADE
+   ========================================= */
 
 :focus-visible {
   outline: 3px solid var(--or-dourado);
