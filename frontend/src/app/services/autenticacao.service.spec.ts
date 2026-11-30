@@ -115,6 +115,51 @@ describe('AutenticacaoService', () => {
         expect(resposta).toEqual(usuarioMock);
     });
 
+    it('deve pedir o link de redefinicao de senha', () => {
+        let resposta: { detail: string } | undefined;
+
+        autenticacaoService.solicitarRedefinicaoSenha('email@gmail.com').subscribe((resultado) => {
+            resposta = resultado;
+        });
+
+        const requisicao = httpMock.expectOne(`${API_URL}/auth/esqueci-senha`);
+        expect(requisicao.request.method).toBe('POST');
+        expect(requisicao.request.body).toEqual({ email: 'email@gmail.com' });
+        requisicao.flush({ detail: 'Link enviado' }, { status: 202, statusText: 'Accepted' });
+
+        expect(resposta).toEqual({ detail: 'Link enviado' });
+    });
+
+    it('deve validar o link de redefinicao', () => {
+        let resposta: { valido: boolean } | undefined;
+
+        autenticacaoService.validarLinkRedefinicao('token-123').subscribe((resultado) => {
+            resposta = resultado;
+        });
+
+        const requisicao = httpMock.expectOne(`${API_URL}/auth/redefinir-senha/validar`);
+        expect(requisicao.request.method).toBe('POST');
+        expect(requisicao.request.body).toEqual({ token: 'token-123' });
+        requisicao.flush({ valido: true });
+
+        expect(resposta).toEqual({ valido: true });
+    });
+
+    it('deve redefinir a senha', () => {
+        let resposta: HttpResponse<any> | undefined;
+
+        autenticacaoService.redefinirSenha('token-123', 'NovaSenha123').subscribe((resultado) => {
+            resposta = resultado;
+        });
+
+        const requisicao = httpMock.expectOne(`${API_URL}/auth/redefinir-senha`);
+        expect(requisicao.request.method).toBe('POST');
+        expect(requisicao.request.body).toEqual({ token: 'token-123', nova_senha: 'NovaSenha123' });
+        requisicao.flush(null, { status: 204, statusText: 'No Content' });
+
+        expect(resposta?.status).toBe(204);
+    });
+
     it('deve remover token de sessao', () => {
         sessionStorage.setItem('BearerToken', 'bearer token_autenticacao');
         sessionStorage.setItem('TipoUsuario', 'USUARIO');

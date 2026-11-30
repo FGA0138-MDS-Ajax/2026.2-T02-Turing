@@ -43,6 +43,23 @@ class ExclusaoContaInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class EsqueciSenhaInput(BaseModel):
+    email: EmailStr
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class TokenRedefinicaoInput(BaseModel):
+    # token_urlsafe(32) gera 43 caracteres.
+    token: str = Field(min_length=20, max_length=200)
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class RedefinirSenhaInput(TokenRedefinicaoInput):
+    nova_senha: str = Field(min_length=8, max_length=200)
+
+
 class UsuarioUpdate(BaseModel):
     nome: Optional[str] = Field(default=None, min_length=2, max_length=150)
     email: Optional[EmailStr] = None

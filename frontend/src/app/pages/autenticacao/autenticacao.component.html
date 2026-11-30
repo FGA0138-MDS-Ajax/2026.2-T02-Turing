@@ -134,6 +134,15 @@
             >
               {{ errosFormLogin.senha }}
             </span>
+
+            <button
+              type="button"
+              class="auth-link auth-esqueci"
+              (click)="selecionarAba('esqueci-senha', null)"
+              [disabled]="logando"
+            >
+              Esqueci minha senha
+            </button>
           </div>
 
           <button
@@ -373,6 +382,113 @@
             class="auth-link"
             (click)="selecionarAba('login-usuario', null)"
             [disabled]="cadastrando"
+          >
+            Entrar no sistema
+          </button>
+        </p>
+
+      </section>
+
+      <!-- ESQUECI MINHA SENHA -->
+      <section
+        *ngIf="abaAtiva === 'esqueci-senha'"
+        class="auth-formulario"
+      >
+
+        <div class="auth-topo">
+          <span class="auth-mini-titulo">RECUPERAR ACESSO</span>
+
+          <button
+            type="button"
+            class="auth-alternar"
+            (click)="selecionarAba('login-usuario', null)"
+            [disabled]="enviandoLink"
+          >
+            Voltar ao login
+          </button>
+        </div>
+
+        <h2>Esqueceu sua senha?</h2>
+
+        <p class="auth-descricao">
+          Informe o e-mail da sua conta. Vamos enviar um link para você criar uma nova senha.
+        </p>
+
+        <form
+          *ngIf="!linkEnviado"
+          class="auth-cartao"
+          (ngSubmit)="solicitarRedefinicaoSenha()"
+        >
+
+          <div
+            class="auth-campo"
+            [class.auth-campo-erro]="erroEmailEsqueci"
+          >
+            <label for="emailEsqueciSenha">
+              E-mail
+            </label>
+
+            <input
+              name="emailEsqueci"
+              id="emailEsqueciSenha"
+              type="email"
+              autocomplete="email"
+              placeholder="Ex.: fulano@gmail.com"
+              [(ngModel)]="emailEsqueci"
+              [attr.aria-invalid]="!!erroEmailEsqueci"
+              [attr.aria-describedby]="erroEmailEsqueci ? 'erro-emailEsqueci' : null"
+            >
+
+            <span
+              *ngIf="erroEmailEsqueci"
+              id="erro-emailEsqueci"
+              class="erro-campo"
+            >
+              {{ erroEmailEsqueci }}
+            </span>
+          </div>
+
+          <button
+            type="submit"
+            class="botao botao-primario auth-botao"
+            [disabled]="enviandoLink"
+          >
+            {{ enviandoLink ? 'Enviando...' : 'Enviar link' }}
+          </button>
+
+        </form>
+
+        <div
+          *ngIf="linkEnviado"
+          class="auth-cartao auth-link-enviado"
+          role="status"
+        >
+          <p>
+            <strong>Verifique seu e-mail.</strong>
+            Se <strong>{{ emailEsqueci }}</strong> estiver cadastrado, você vai receber
+            um link para criar uma nova senha. O link vale por 30 minutos.
+          </p>
+
+          <p class="auth-ajuda-pequena">
+            Não chegou? Confira a caixa de spam ou
+            <button
+              type="button"
+              class="auth-link"
+              (click)="linkEnviado = false"
+            >
+              tente novamente
+            </button>.
+          </p>
+        </div>
+
+        <p class="auth-ajuda">
+          Lembrou a senha?
+
+          <button
+            type="button"
+            class="auth-link"
+            (click)="selecionarAba('login-usuario', null)"
+            [disabled]="enviandoLink"
           >
             Entrar no sistema
           </button>

@@ -4,6 +4,7 @@ import { PainelMotoristaComponent } from './pages/painel-motorista/painel-motori
 import { PainelAdmComponent } from './pages/painel-adm/painel-adm.component';
 import { AutenticacaoComponent } from './pages/autenticacao/autenticacao.component';
 import { PrivacidadeComponent } from './pages/privacidade/privacidade.component';
+import { RedefinirSenhaComponent } from './pages/redefinir-senha/redefinir-senha.component';
 
 export const routes: Routes = [
     {
@@ -30,6 +31,11 @@ export const routes: Routes = [
         path: 'privacidade',
         component: PrivacidadeComponent,
         data: { breadcrumb: 'Política de Privacidade' }
+    },
+    {
+        path: 'redefinir-senha',
+        component: RedefinirSenhaComponent,
+        data: { breadcrumb: 'Redefinir senha' }
     },
     {
         path: '**',

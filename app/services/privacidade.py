@@ -20,7 +20,7 @@ from werkzeug.security import generate_password_hash
 from app.models.destino import DestinoModel
 from app.models.rota import RotaModel
 from app.models.rota_endereco import RotaEnderecoModel
-from app.models.usuario import SessaoModel
+from app.models.usuario import RedefinicaoSenhaModel, SessaoModel
 
 
 NOME_ANONIMO = "Usuário anonimizado"
@@ -199,6 +199,11 @@ def AnonimizarUsuario(db, usuario, agora=None):
 
     db.query(SessaoModel).filter(
         SessaoModel.usuario_id == usuario.id
+    ).delete(synchronize_session=False)
+
+    # Links de "Esqueci minha senha" (guardam IP) tambem sao apagados.
+    db.query(RedefinicaoSenhaModel).filter(
+        RedefinicaoSenhaModel.usuario_id == usuario.id
     ).delete(synchronize_session=False)
 
     usuario.nome = NOME_ANONIMO

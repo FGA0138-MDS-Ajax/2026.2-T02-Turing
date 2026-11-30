@@ -11,8 +11,15 @@ from app.api.validacao import LerCorpo
 from app.core.config import settings
 from app.db.session import GetDb
 from app.models.usuario import UsuarioModel, SessaoModel, PerfilModel
-from app.schemas.usuario import CadastroPublicoInput, LoginInput
+from app.schemas.usuario import (
+    CadastroPublicoInput,
+    EsqueciSenhaInput,
+    LoginInput,
+    RedefinirSenhaInput,
+    TokenRedefinicaoInput,
+)
 from app.services.privacidade import LimparSessoesAntigas
+from app.services import redefinicao_senha
 
 
 auth_bp = Blueprint("autenticacao", __name__, url_prefix="/auth")
@@ -114,6 +121,9 @@ def Login():
 
     # LGPD (C08.1): descarta sessoes antigas, que guardam IP e navegador.
     LimparSessoesAntigas(db, agora, settings.SESSAO_RETENCAO_DIAS)
+    redefinicao_senha.LimparPedidosAntigos(
+        db, agora, settings.SESSAO_RETENCAO_DIAS
+    )
 
     db.add(sessao)
     db.commit()
@@ -144,6 +154,53 @@ def Logout():
     if sessao:
         sessao.revogada_em = datetime.utcnow()
         db.commit()
+
+    return "", 204
+
+
+MENSAGEM_ESQUECI_SENHA = (
+    "Se o e-mail estiver cadastrado, você receberá um link "
+    "para criar uma nova senha."
+)
+MENSAGEM_LINK_INVALIDO = (
+    "Link inválido ou expirado. Peça um novo em \"Esqueci minha senha\"."
+)
+
+
+@auth_bp.post("/esqueci-senha")
+def EsqueciSenha():
+    # Resposta sempre igual, exista a conta ou nao,
+    # para nao revelar quais e-mails estao cadastrados.
+    dados = LerCorpo(EsqueciSenhaInput)
+
+    redefinicao_senha.SolicitarRedefinicao(
+        GetDb(),
+        str(dados.email),
+        ipOrigem=request.remote_addr
+    )
+
+    return jsonify({"detail": MENSAGEM_ESQUECI_SENHA}), 202
+
+
+@auth_bp.post("/redefinir-senha/validar")
+def ValidarLinkRedefinicao():
+    # A tela de nova senha confere o link antes de mostrar o formulario.
+    dados = LerCorpo(TokenRedefinicaoInput)
+
+    if redefinicao_senha.BuscarPedidoValido(GetDb(), dados.token) is None:
+        abort(400, description=MENSAGEM_LINK_INVALIDO)
+
+    return jsonify({"valido": True})
+
+
+@auth_bp.post("/redefinir-senha")
+def RedefinirSenha():
+    dados = LerCorpo(RedefinirSenhaInput)
+
+    if not redefinicao_senha.RedefinirSenha(
+        GetDb(), dados.token, dados.nova_senha
+    ):
+        abort(400, description=MENSAGEM_LINK_INVALIDO)
 
     return "", 204
 
