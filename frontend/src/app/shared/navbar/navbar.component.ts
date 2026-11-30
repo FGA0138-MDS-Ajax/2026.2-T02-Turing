@@ -3,7 +3,7 @@ import { DOCUMENT, CommonModule } from '@angular/common';
 import {
   Component,
   EventEmitter,
-  Inject,
+  inject,
   Input,
   OnInit,
   Output
@@ -101,7 +101,7 @@ export interface AbaNavegacao {
                 aria-label="Diminuir tamanho do texto"
                 title="Diminuir letras"
               >
-                A−
+                −
               </button>
 
               <button
@@ -120,7 +120,7 @@ export interface AbaNavegacao {
                 aria-label="Aumentar tamanho do texto"
                 title="Aumentar letras"
               >
-                A+
+                +
               </button>
             </div>
 
@@ -141,9 +141,9 @@ export interface AbaNavegacao {
     }
 
     .navbar {
-      background: var(--or-fundo);
-      border-bottom: 1px solid var(--or-linha);
-      color: var(--or-texto);
+     background: var(--or-navbar, var(--or-fundo));
+     border-bottom: 1px solid var(--or-linha);
+     color: var(--or-texto);
     }
 
     .navbar-interior {
@@ -371,9 +371,7 @@ export class NavbarComponent implements OnInit {
   public temaEscuro = false;
   public tamanhoFonte = 100;
 
-  constructor(
-    @Inject(DOCUMENT) private readonly documento: Document
-  ) {}
+  private readonly documento = inject(DOCUMENT);
 
   ngOnInit(): void {
     const temaSalvo = this.lerPreferencia('openroute-tema');

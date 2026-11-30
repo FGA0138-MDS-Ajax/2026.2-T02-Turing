@@ -1,172 +1,543 @@
-<app-navbar
-  rotaLogo="/home"
-></app-navbar>
 
-<main class="conteudo">
+<app-navbar rotaLogo="/home"></app-navbar>
 
-    <div
-        *ngIf="mensagem"
-        class="aviso"
-        [ngClass]="mensagem.tipo === 'erro' ? 'aviso-erro' : 'aviso-sucesso'"
-        [attr.role]="mensagem.tipo === 'erro' ? 'alert' : 'status'"
-    >
-        {{ mensagem.texto }}
+<main class="auth-pagina">
+
+  <div
+    *ngIf="mensagem"
+    class="aviso auth-aviso"
+    [ngClass]="mensagem.tipo === 'erro' ? 'aviso-erro' : 'aviso-sucesso'"
+    [attr.role]="mensagem.tipo === 'erro' ? 'alert' : 'status'"
+  >
+    {{ mensagem.texto }}
+  </div>
+
+  <div class="auth-layout">
+
+    <!-- Apresentação visual -->
+    <aside class="auth-apresentacao">
+
+      <span class="auth-etiqueta-lateral">
+        PLANEJAMENTO DE ROTAS
+      </span>
+
+      <div class="auth-apresentacao-texto">
+        <h1>
+          O melhor caminho
+          começa aqui.
+        </h1>
+
+        <p>
+          Organize seus endereços, planeje suas entregas
+          e visualize sua rota em um só lugar.
+        </p>
+      </div>
+
+      <div class="auth-ilustracao" aria-hidden="true">
+        <div class="auth-circulo"></div>
+        <div class="auth-trajeto"></div>
+        <span class="auth-ponto auth-ponto-inicio"></span>
+        <span class="auth-ponto auth-ponto-meio"></span>
+        <span class="auth-ponto auth-ponto-fim"></span>
+      </div>
+
+      <div class="auth-rodape-lateral">
+        <span class="auth-sinal"></span>
+        Uma maneira mais simples de planejar suas entregas.
+      </div>
+
+    </aside>
+
+    <!-- Área dos formulários -->
+    <div class="auth-area">
+
+      <!-- LOGIN -->
+      <section
+        *ngIf="abaAtiva === 'login-usuario'"
+        class="auth-formulario"
+      >
+
+        <div class="auth-topo">
+          <span class="auth-mini-titulo">ACESSO AO SISTEMA</span>
+
+          <button
+            type="button"
+            class="auth-alternar"
+            (click)="selecionarAba('cadastro-usuario', null)"
+            [disabled]="logando"
+          >
+            Criar conta
+          </button>
+        </div>
+
+        <h2>Bem-vindo de volta!</h2>
+
+        <p class="auth-descricao">
+          Entre com seus dados para continuar no OpenRoute.
+        </p>
+
+        <form class="auth-cartao" (ngSubmit)="logarUsuario()">
+
+          <div
+            class="auth-campo"
+            [class.auth-campo-erro]="errosFormLogin.email"
+          >
+            <label for="emailLoginUsuario">
+              E-mail
+            </label>
+
+            <input
+              name="emailLogin"
+              id="emailLoginUsuario"
+              type="email"
+              autocomplete="username"
+              placeholder="Ex.: fulano@gmail.com"
+              [(ngModel)]="formLogin.email"
+              (ngModelChange)="formLogin.email = $event; revalidarLogin()"
+              [attr.aria-invalid]="!!errosFormLogin.email"
+              [attr.aria-describedby]="errosFormLogin.email ? 'erro-emailLogin' : null"
+            >
+
+            <span
+              *ngIf="errosFormLogin.email"
+              id="erro-emailLogin"
+              class="erro-campo"
+            >
+              {{ errosFormLogin.email }}
+            </span>
+          </div>
+
+          <div
+            class="auth-campo"
+            [class.auth-campo-erro]="errosFormLogin.senha"
+          >
+            <label for="senhaLoginUsuario">
+              Senha
+            </label>
+
+            <input
+              name="senhaLogin"
+              id="senhaLoginUsuario"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Digite sua senha"
+              [(ngModel)]="formLogin.senha"
+              (ngModelChange)="formLogin.senha = $event; revalidarLogin()"
+              [attr.aria-invalid]="!!errosFormLogin.senha"
+              [attr.aria-describedby]="errosFormLogin.senha ? 'erro-senhaLogin' : null"
+            >
+
+            <span
+              *ngIf="errosFormLogin.senha"
+              id="erro-senhaLogin"
+              class="erro-campo"
+            >
+              {{ errosFormLogin.senha }}
+            </span>
+
+            <button
+              type="button"
+              class="auth-link auth-esqueci"
+              (click)="selecionarAba('esqueci-senha', null)"
+              [disabled]="logando"
+            >
+              Esqueci minha senha
+            </button>
+          </div>
+
+          <button
+            type="submit"
+            class="botao botao-primario auth-botao"
+            [disabled]="logando"
+          >
+            {{ logando ? 'Entrando...' : 'Efetuar login' }}
+          </button>
+
+        </form>
+
+        <p class="auth-ajuda">
+          Ainda não tem uma conta?
+
+          <button
+            type="button"
+            class="auth-link"
+            (click)="selecionarAba('cadastro-usuario', null)"
+            [disabled]="logando"
+          >
+            Cadastre-se gratuitamente
+          </button>
+        </p>
+
+      </section>
+
+      <!-- CADASTRO -->
+      <section
+        *ngIf="abaAtiva === 'cadastro-usuario'"
+        class="auth-formulario"
+      >
+
+        <div class="auth-topo">
+          <span class="auth-mini-titulo">NOVO USUÁRIO</span>
+
+          <button
+            type="button"
+            class="auth-alternar"
+            (click)="selecionarAba('login-usuario', null)"
+            [disabled]="cadastrando"
+          >
+            Fazer login
+          </button>
+        </div>
+
+        <h2>Crie sua conta.</h2>
+
+        <p class="auth-descricao">
+          Preencha seus dados para começar a planejar suas rotas.
+        </p>
+
+        <form
+          class="auth-cartao"
+          (ngSubmit)="cadastrarUsuario()"
+        >
+
+          <div class="auth-grade-cadastro">
+
+            <div
+              class="auth-campo"
+              [class.auth-campo-erro]="errosFormCadastro.nome"
+            >
+              <label for="nomeCadastroUsuario">
+                Nome
+              </label>
+
+              <input
+                name="nomeCadastro"
+                id="nomeCadastroUsuario"
+                type="text"
+                autocomplete="name"
+                placeholder="Seu nome completo"
+                [(ngModel)]="formCadastro.nome"
+                (ngModelChange)="formCadastro.nome = $event; revalidarCadastro()"
+                [attr.aria-invalid]="!!errosFormCadastro.nome"
+                [attr.aria-describedby]="errosFormCadastro.nome ? 'erro-nomeCadastro' : null"
+              >
+
+              <span
+                *ngIf="errosFormCadastro.nome"
+                id="erro-nomeCadastro"
+                class="erro-campo"
+              >
+                {{ errosFormCadastro.nome }}
+              </span>
+            </div>
+
+            <div
+              class="auth-campo"
+              [class.auth-campo-erro]="errosFormCadastro.email"
+            >
+              <label for="emailCadastroUsuario">
+                E-mail
+              </label>
+
+              <input
+                name="emailCadastro"
+                id="emailCadastroUsuario"
+                type="email"
+                autocomplete="email"
+                placeholder="Ex.: fulano@gmail.com"
+                [(ngModel)]="formCadastro.email"
+                (ngModelChange)="formCadastro.email = $event; revalidarCadastro()"
+                [attr.aria-invalid]="!!errosFormCadastro.email"
+                [attr.aria-describedby]="errosFormCadastro.email ? 'erro-emailCadastro' : null"
+              >
+
+              <span
+                *ngIf="errosFormCadastro.email"
+                id="erro-emailCadastro"
+                class="erro-campo"
+              >
+                {{ errosFormCadastro.email }}
+              </span>
+            </div>
+
+            <div
+              class="auth-campo"
+              [class.auth-campo-erro]="errosFormCadastro.senha"
+            >
+              <label for="senhaCadastroUsuario">
+                Senha
+              </label>
+
+              <input
+                name="senhaCadastro"
+                id="senhaCadastroUsuario"
+                type="password"
+                autocomplete="new-password"
+                placeholder="Mínimo de 8 caracteres"
+                [(ngModel)]="formCadastro.senha"
+                (ngModelChange)="formCadastro.senha = $event; revalidarCadastro()"
+                [attr.aria-invalid]="!!errosFormCadastro.senha"
+                [attr.aria-describedby]="errosFormCadastro.senha ? 'erro-senhaCadastro' : null"
+              >
+
+              <span
+                *ngIf="errosFormCadastro.senha"
+                id="erro-senhaCadastro"
+                class="erro-campo"
+              >
+                {{ errosFormCadastro.senha }}
+              </span>
+            </div>
+
+            <div
+              class="auth-campo"
+              [class.auth-campo-erro]="errosFormCadastro.telefone"
+            >
+              <label for="telefoneCadastroUsuario">
+                Telefone <span class="auth-opcional">(opcional)</span>
+              </label>
+
+              <input
+                name="telefoneCadastro"
+                id="telefoneCadastroUsuario"
+                type="tel"
+                autocomplete="tel"
+                placeholder="(61) 99876-5432"
+                [(ngModel)]="formCadastro.telefone"
+                (ngModelChange)="formCadastro.telefone = $event; revalidarCadastro()"
+                [attr.aria-invalid]="!!errosFormCadastro.telefone"
+                [attr.aria-describedby]="errosFormCadastro.telefone ? 'erro-telefoneCadastro' : null"
+              >
+
+              <span
+                *ngIf="errosFormCadastro.telefone"
+                id="erro-telefoneCadastro"
+                class="erro-campo"
+              >
+                {{ errosFormCadastro.telefone }}
+              </span>
+            </div>
+
+          </div>
+
+          <!-- LGPD: manter o aceite obrigatório -->
+          <div
+            class="auth-aceite"
+            [class.auth-aceite-erro]="errosFormCadastro.aceite_privacidade"
+          >
+
+            <label
+              for="aceitePrivacidadeCadastro"
+              class="auth-aceite-label"
+            >
+              <input
+                name="aceitePrivacidade"
+                id="aceitePrivacidadeCadastro"
+                type="checkbox"
+                [(ngModel)]="formCadastro.aceite_privacidade"
+                (ngModelChange)="formCadastro.aceite_privacidade = $event; revalidarCadastro()"
+                [attr.aria-invalid]="!!errosFormCadastro.aceite_privacidade"
+                [attr.aria-describedby]="errosFormCadastro.aceite_privacidade ? 'erro-aceitePrivacidade' : null"
+              >
+
+              <span>
+                Li e aceito a
+                <a
+                  routerLink="/privacidade"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Política de Privacidade
+                </a>
+                e autorizo o tratamento dos meus dados
+                para o planejamento das entregas.
+              </span>
+            </label>
+
+            <span
+              *ngIf="errosFormCadastro.aceite_privacidade"
+              id="erro-aceitePrivacidade"
+              class="erro-campo"
+            >
+              {{ errosFormCadastro.aceite_privacidade }}
+            </span>
+
+          </div>
+
+          <button
+            type="submit"
+            class="botao botao-primario auth-botao"
+            [disabled]="cadastrando"
+          >
+            {{ cadastrando ? 'Cadastrando...' : 'Efetuar cadastro' }}
+          </button>
+
+        </form>
+
+        <p class="auth-ajuda">
+          Já possui uma conta?
+
+          <button
+            type="button"
+            class="auth-link"
+            (click)="selecionarAba('login-usuario', null)"
+            [disabled]="cadastrando"
+          >
+            Entrar no sistema
+          </button>
+        </p>
+
+      </section>
+
+      <!-- ESQUECI MINHA SENHA -->
+      <section
+        *ngIf="abaAtiva === 'esqueci-senha'"
+        class="auth-formulario"
+      >
+
+        <div class="auth-topo">
+          <span class="auth-mini-titulo">RECUPERAR ACESSO</span>
+
+          <button
+            type="button"
+            class="auth-alternar"
+            (click)="selecionarAba('login-usuario', null)"
+            [disabled]="enviandoLink"
+          >
+            Voltar ao login
+          </button>
+        </div>
+
+        <h2>Esqueceu sua senha?</h2>
+
+        <p class="auth-descricao">
+          Informe o e-mail da sua conta. Vamos enviar um link para você criar uma nova senha.
+        </p>
+
+        <form
+          *ngIf="!linkEnviado"
+          class="auth-cartao"
+          (ngSubmit)="solicitarRedefinicaoSenha()"
+        >
+
+          <div
+            class="auth-campo"
+            [class.auth-campo-erro]="erroEmailEsqueci"
+          >
+            <label for="emailEsqueciSenha">
+              E-mail
+            </label>
+
+            <input
+              name="emailEsqueci"
+              id="emailEsqueciSenha"
+              type="email"
+              autocomplete="email"
+              placeholder="Ex.: fulano@gmail.com"
+              [(ngModel)]="emailEsqueci"
+              [attr.aria-invalid]="!!erroEmailEsqueci"
+              [attr.aria-describedby]="erroEmailEsqueci ? 'erro-emailEsqueci' : null"
+            >
+
+            <span
+              *ngIf="erroEmailEsqueci"
+              id="erro-emailEsqueci"
+              class="erro-campo"
+            >
+              {{ erroEmailEsqueci }}
+            </span>
+          </div>
+
+          <button
+            type="submit"
+            class="botao botao-primario auth-botao"
+            [disabled]="enviandoLink"
+          >
+            {{ enviandoLink ? 'Enviando...' : 'Enviar link' }}
+          </button>
+
+        </form>
+
+        <div
+          *ngIf="linkEnviado"
+          class="auth-cartao auth-link-enviado"
+          role="status"
+        >
+          <p>
+            <strong>Verifique seu e-mail.</strong>
+            Se <strong>{{ emailEsqueci }}</strong> estiver cadastrado, você vai receber
+            um link para criar uma nova senha. O link vale por 30 minutos.
+          </p>
+
+          <p class="auth-ajuda-pequena">
+            Não chegou? Confira a caixa de spam ou
+            <button
+              type="button"
+              class="auth-link"
+              (click)="linkEnviado = false"
+            >
+              tente novamente
+            </button>.
+          </p>
+        </div>
+
+        <p class="auth-ajuda">
+          Lembrou a senha?
+
+          <button
+            type="button"
+            class="auth-link"
+            (click)="selecionarAba('login-usuario', null)"
+            [disabled]="enviandoLink"
+          >
+            Entrar no sistema
+          </button>
+        </p>
+
+      </section>
+
+      <!-- USUÁRIO JÁ LOGADO -->
+      <section
+        *ngIf="abaAtiva === 'usuario-logado'"
+        class="auth-formulario"
+      >
+
+        <span class="auth-mini-titulo">SESSÃO ATIVA</span>
+
+        <h2>Você já está conectado.</h2>
+
+        <p class="auth-descricao">
+          Para entrar com outra conta, encerre sua sessão atual.
+        </p>
+
+        <div class="auth-cartao auth-logado">
+
+          <p>
+            Sua sessão está ativa no OpenRoute.
+          </p>
+
+          <button
+            type="button"
+            class="botao botao-primario auth-botao"
+            [disabled]="deslogando"
+            (click)="deslogarUsuario()"
+          >
+            {{ deslogando ? 'Saindo...' : 'Fazer logout' }}
+          </button>
+
+          <a
+            class="auth-privacidade"
+            routerLink="/privacidade"
+          >
+            Privacidade e meus dados
+          </a>
+
+        </div>
+
+      </section>
+
     </div>
 
-    <section *ngIf="abaAtiva === 'login-usuario'">
-        <div class="cabecalho-pagina">
-            <div>
-                <h1>Login</h1>
-                <p class="descricao">Insira as informações do usuário.</p>
-            </div>
-            <div>
-                <button type="button" (click)="selecionarAba('cadastro-usuario', null)" class="botao botao-secundario" [disabled]="logando">Criar conta</button>
-            </div>
-        </div>
-        <form class="cartao" (ngSubmit)="logarUsuario()">
-            <div class="grade-campos">
-                <div class="campo ocupa-tudo" [class.campo-erro]="errosFormLogin.email">
-                    <label for="emailLoginUsuario"><b>Email</b></label>
-                    <input
-                        name="emailLogin"
-                        id="emailLoginUsuario"
-                        type="email"
-                        placeholder="Ex.: fulano@gmail.com"
-                        [(ngModel)]="formLogin.email"
-                        (ngModelChange)="formLogin.email = $event; revalidarLogin()"
-                        [attr.aria-invalid]="!!errosFormLogin.email"
-                        [attr.aria-describedby]="errosFormLogin.email ? 'erro-emailLogin' : null"
-                    >
-                    <span *ngIf="errosFormLogin.email" id="erro-emailLogin" class="erro-campo">{{ errosFormLogin.email }}</span>
-                </div>
-                <div class="campo ocupa-tudo" [class.campo-erro]="errosFormLogin.senha">
-                    <label for="senhaLoginUsuario"><b>Senha</b></label>
-                    <input
-                        name="senhaLogin"
-                        id="senhaLoginUsuario"
-                        type="password"
-                        autocomplete="off"
-                        placeholder="Insira sua senha"
-                        [(ngModel)]="formLogin.senha"
-                        (ngModelChange)="formLogin.senha = $event; revalidarLogin()"
-                        [attr.aria-invalid]="!!errosFormLogin.senha"
-                        [attr.aria-describedby]="errosFormLogin.senha ? 'erro-senhaLogin' : null"
-                    >
-                    <span *ngIf="errosFormLogin.senha" id="erro-senhaLogin" class="erro-campo">{{ errosFormLogin.senha }}</span>
-                </div>
-                
-            </div>
-            <div class="acoes-form">
-                <button type="submit" class="botao botao-primario" [disabled]="logando">Efetuar login</button>
-            </div>
-        </form>
-    </section>
-
-    <section *ngIf="abaAtiva === 'cadastro-usuario'">
-        <div class="cabecalho-pagina">
-            <div>
-                <h1>Cadastro</h1>
-                <p class="descricao">Insira as informações para criar a conta.</p>
-            </div>
-            <div>
-                <button type="button" (click)="selecionarAba('login-usuario', null)" class="botao botao-secundario" [disabled]="cadastrando">Fazer login</button>
-            </div>
-        </div>
-        <form class="cartao" (ngSubmit)="cadastrarUsuario()">
-            <div class="grade-campos">
-                <div class="campo ocupa-tudo" [class.campo-erro]="errosFormCadastro.nome">
-                    <label for="nomeCadastroUsuario"><b>Nome</b></label>
-                    <input
-                        name="nomeCadastro"
-                        id="nomeCadastroUsuario"
-                        type="text"
-                        placeholder="Ex.: Fulano de Tal"
-                        [(ngModel)]="formCadastro.nome"
-                        (ngModelChange)="formCadastro.nome = $event; revalidarCadastro()"
-                        [attr.aria-invalid]="!!errosFormCadastro.nome"
-                        [attr.aria-describedby]="errosFormCadastro.nome ? 'erro-nomeCadastro' : null"
-                    >
-                    <span *ngIf="errosFormCadastro.nome" id="erro-nomeCadastro" class="erro-campo">{{ errosFormCadastro.nome }}</span>
-                </div>
-                <div class="campo ocupa-tudo" [class.campo-erro]="errosFormCadastro.email">
-                    <label for="emailCadastroUsuario"><b>Email</b></label>
-                    <input
-                        name="emailCadastro"
-                        id="emailCadastroUsuario"
-                        type="email"
-                        placeholder="Ex.: fulano@gmail.com"
-                        [(ngModel)]="formCadastro.email"
-                        (ngModelChange)="formCadastro.email = $event; revalidarCadastro()"
-                        [attr.aria-invalid]="!!errosFormCadastro.email"
-                        [attr.aria-describedby]="errosFormCadastro.email ? 'erro-emailCadastro' : null"
-                    >
-                    <span *ngIf="errosFormCadastro.email" id="erro-emailCadastro" class="erro-campo">{{ errosFormCadastro.email }}</span>
-                </div>
-                <div class="campo ocupa-tudo" [class.campo-erro]="errosFormCadastro.senha">
-                    <label for="senhaCadastroUsuario"><b>Senha</b></label>
-                    <input
-                        name="senhaCadastro"
-                        id="senhaCadastroUsuario"
-                        type="password"
-                        autocomplete="off"
-                        placeholder="Insira uma senha com ao menos 8 caracteres"
-                        [(ngModel)]="formCadastro.senha"
-                        (ngModelChange)="formCadastro.senha = $event; revalidarCadastro()"
-                        [attr.aria-invalid]="!!errosFormCadastro.senha"
-                        [attr.aria-describedby]="errosFormCadastro.senha ? 'erro-senhaCadastro' : null"
-                    >
-                    <span *ngIf="errosFormCadastro.senha" id="erro-senhaCadastro" class="erro-campo">{{ errosFormCadastro.senha }}</span>
-                </div>
-                <div class="campo ocupa-tudo" [class.campo-erro]="errosFormCadastro.telefone">
-                    <label for="telefoneCadastroUsuario"><b>Telefone (opcional)</b></label>
-                    <input
-                        name="telefoneCadastro"
-                        id="telefoneCadastroUsuario"
-                        type="text"
-                        placeholder="Ex.: 61 99876-5432"
-                        [(ngModel)]="formCadastro.telefone"
-                        (ngModelChange)="formCadastro.telefone = $event; revalidarCadastro()"
-                        [attr.aria-invalid]="!!errosFormCadastro.telefone"
-                        [attr.aria-describedby]="errosFormCadastro.telefone ? 'erro-telefoneCadastro' : null"
-                    >
-                    <span *ngIf="errosFormCadastro.telefone" id="erro-telefoneCadastro" class="erro-campo">{{ errosFormCadastro.telefone }}</span>
-                </div>
-                <!-- LGPD (C08.1): consentimento livre, informado e inequivoco -->
-                <div class="campo ocupa-tudo campo-aceite" [class.campo-erro]="errosFormCadastro.aceite_privacidade">
-                    <label for="aceitePrivacidadeCadastro" class="rotulo-aceite">
-                        <input
-                            name="aceitePrivacidade"
-                            id="aceitePrivacidadeCadastro"
-                            type="checkbox"
-                            [(ngModel)]="formCadastro.aceite_privacidade"
-                            (ngModelChange)="formCadastro.aceite_privacidade = $event; revalidarCadastro()"
-                            [attr.aria-invalid]="!!errosFormCadastro.aceite_privacidade"
-                            [attr.aria-describedby]="errosFormCadastro.aceite_privacidade ? 'erro-aceitePrivacidade' : null"
-                        >
-                        <span>
-                            Li e aceito a
-                            <a routerLink="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>
-                            e autorizo o tratamento dos meus dados para o planejamento das entregas.
-                        </span>
-                    </label>
-                    <span *ngIf="errosFormCadastro.aceite_privacidade" id="erro-aceitePrivacidade" class="erro-campo">{{ errosFormCadastro.aceite_privacidade }}</span>
-                </div>
-
-            </div>
-            <div class="acoes-form">
-                <button type="submit" class="botao botao-primario" [disabled]="cadastrando">Efetuar cadastro</button>
-            </div>
-        </form>
-    </section>
-
-    <section *ngIf="abaAtiva === 'usuario-logado'">
-        <div class="vazio">
-            <p>Você já está logado, faça logout para trocar de conta.</p>
-            <button class="botao botao-primario" type="button" [disabled]="this.deslogando" (click)="deslogarUsuario()">
-                Fazer logout
-            </button>
-            <p><a routerLink="/privacidade">Privacidade e meus dados</a></p>
-        </div>
-    </section>
+  </div>
 
 </main>

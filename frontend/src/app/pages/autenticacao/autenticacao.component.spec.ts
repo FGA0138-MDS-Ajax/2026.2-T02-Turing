@@ -8,7 +8,7 @@ import { LoginInput, LoginResponse } from '../../models/autorizacao.model';
 import { Perfil, Usuario, UsuarioCreateRequest } from '../../models/usuario.model';
 import { AutenticacaoService } from '../../services/autenticacao.service';
 import { of, throwError } from 'rxjs';
-import { ERRO_CADASTRO_DEFAULT, ERRO_LOGIN_DEFAULT, ERRO_LOGOUT_DEFAULT, Mensagem, TipoMensagem } from '../../models/mensagem.model';
+import { ERRO_CADASTRO_DEFAULT, ERRO_ESQUECI_SENHA_DEFAULT, ERRO_LOGIN_DEFAULT, ERRO_LOGOUT_DEFAULT, Mensagem, TipoMensagem } from '../../models/mensagem.model';
 import { ERRO_ACEITE_PRIVACIDADE, ERRO_EMAIL_FORMATO, ERRO_EMAIL_VAZIO, ERRO_NOME_TAMANHO, ERRO_NOME_VAZIO, ERRO_SENHA_TAMANHO, ERRO_SENHA_VAZIO, ERRO_TELEFONE_FORMATO } from '../../shared/validacaoUsuario.util';
 import { ERRO_CONEXAO_API } from '../../shared/erro.util';
 
@@ -85,7 +85,7 @@ describe('AutenticacaoComponent', () => {
             criarMocks();
             autenticacaoServiceMock = jasmine.createSpyObj<AutenticacaoService>(
                 'AutenticacaoService',
-                ['login', 'cadastrarMotorista']
+                ['login', 'cadastrarMotorista', 'solicitarRedefinicaoSenha']
             );
     
             await TestBed.configureTestingModule({
@@ -310,6 +310,81 @@ describe('AutenticacaoComponent', () => {
                 expect(component.mensagem).toEqual(mensagem);
             })
         })
+
+        describe('Esqueci minha senha', () => {
+            beforeEach(() => {
+                component.selecionarAba('esqueci-senha', null);
+            });
+
+            it('deve abrir a aba de esqueci minha senha limpa', () => {
+                expect(component.abaAtiva).toBe('esqueci-senha');
+                expect(component.emailEsqueci).toBe('');
+                expect(component.linkEnviado).toBeFalse();
+            });
+
+            it('deve exigir um e-mail valido antes de enviar', () => {
+                component.emailEsqueci = 'emal@';
+
+                component.solicitarRedefinicaoSenha();
+
+                expect(component.erroEmailEsqueci).toBe(ERRO_EMAIL_FORMATO);
+                expect(autenticacaoServiceMock.solicitarRedefinicaoSenha).not.toHaveBeenCalled();
+            });
+
+            it('deve exigir o e-mail preenchido', () => {
+                component.solicitarRedefinicaoSenha();
+
+                expect(component.erroEmailEsqueci).toBe(ERRO_EMAIL_VAZIO);
+                expect(autenticacaoServiceMock.solicitarRedefinicaoSenha).not.toHaveBeenCalled();
+            });
+
+            it('deve enviar o link e mostrar a confirmacao', () => {
+                autenticacaoServiceMock.solicitarRedefinicaoSenha.and.returnValue(of({ detail: 'ok' }));
+                component.emailEsqueci = ' email@gmail.com ';
+
+                component.solicitarRedefinicaoSenha();
+
+                expect(autenticacaoServiceMock.solicitarRedefinicaoSenha).toHaveBeenCalledWith('email@gmail.com');
+                expect(component.linkEnviado).toBeTrue();
+                expect(component.enviandoLink).toBeFalse();
+                expect(component.erroEmailEsqueci).toBeNull();
+            });
+
+            it('nao deve enviar duas vezes ao mesmo tempo', () => {
+                component.emailEsqueci = 'email@gmail.com';
+                component.enviandoLink = true;
+
+                component.solicitarRedefinicaoSenha();
+
+                expect(autenticacaoServiceMock.solicitarRedefinicaoSenha).not.toHaveBeenCalled();
+            });
+
+            it('deve mostrar erro quando a API falhar', () => {
+                autenticacaoServiceMock.solicitarRedefinicaoSenha.and.returnValue(
+                    throwError(() => ({ status: 500 }))
+                );
+                component.emailEsqueci = 'email@gmail.com';
+
+                component.solicitarRedefinicaoSenha();
+
+                expect(component.mensagem).toEqual({
+                    tipo: TipoMensagem.ERRO,
+                    texto: ERRO_ESQUECI_SENHA_DEFAULT
+                });
+                expect(component.linkEnviado).toBeFalse();
+                expect(component.enviandoLink).toBeFalse();
+            });
+
+            it('deve limpar o estado ao voltar para o login', () => {
+                component.emailEsqueci = 'email@gmail.com';
+                component.linkEnviado = true;
+
+                component.selecionarAba('login-usuario', null);
+
+                expect(component.emailEsqueci).toBe('');
+                expect(component.linkEnviado).toBeFalse();
+            });
+        });
 
         describe('Cadastro', () => {
             beforeEach(() => {

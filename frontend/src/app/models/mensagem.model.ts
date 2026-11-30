@@ -18,3 +18,5 @@ export const ERRO_LOGIN_DEFAULT: string = 'Não foi possível fazer login. Tente
 export const ERRO_LOGOUT_DEFAULT: string = 'Não foi possível fazer logout. Tente novamente mais tarde.';
 export const ERRO_EXPORTAR_DADOS_DEFAULT: string = 'Não foi possível exportar seus dados. Tente novamente mais tarde.';
 export const ERRO_EXCLUIR_CONTA_DEFAULT: string = 'Não foi possível excluir sua conta. Tente novamente mais tarde.';
+export const ERRO_ESQUECI_SENHA_DEFAULT: string = 'Não foi possível enviar o link agora. Tente novamente mais tarde.';
+export const ERRO_REDEFINIR_SENHA_DEFAULT: string = 'Não foi possível redefinir sua senha. Tente novamente mais tarde.';

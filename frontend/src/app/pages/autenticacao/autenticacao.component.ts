@@ -9,11 +9,11 @@ import { mensagemDeErro } from '../../shared/erro.util';
 import { LoginInput } from '../../models/autorizacao.model';
 import { Router } from '@angular/router';
 import { HttpResponse } from '@angular/common/http';
-import { ERRO_CADASTRO_DEFAULT, ERRO_LOGIN_DEFAULT, ERRO_LOGOUT_DEFAULT, Mensagem, TipoMensagem } from '../../models/mensagem.model';
+import { ERRO_CADASTRO_DEFAULT, ERRO_ESQUECI_SENHA_DEFAULT, ERRO_LOGIN_DEFAULT, ERRO_LOGOUT_DEFAULT, Mensagem, TipoMensagem } from '../../models/mensagem.model';
 import { ERRO_ACEITE_PRIVACIDADE, validarEmailUsuario, validarNomeUsuario, validarSenhaUsuario, validarTelefoneUsuario } from '../../shared/validacaoUsuario.util';
 import { RouterLink } from '@angular/router';
 
-type Aba = 'login-usuario' | 'cadastro-usuario' | 'usuario-logado';
+type Aba = 'login-usuario' | 'cadastro-usuario' | 'usuario-logado' | 'esqueci-senha';
 
 type ErrosFormLogin = Partial<Record<keyof LoginInput, string>>;
 type ErrosFormCadastro = Partial<Record<keyof UsuarioCreateRequest, string>>;
@@ -22,7 +22,7 @@ type ErrosFormCadastro = Partial<Record<keyof UsuarioCreateRequest, string>>;
     selector: 'app-autenticacao',
     imports: [CommonModule, FormsModule, NavbarComponent, RouterLink],
     templateUrl: './autenticacao.component.html',
-    styleUrls: ['./autenticacao.component.css', '../../shared/painel-base.css']
+    styleUrls: ['../../shared/painel-base.css', './autenticacao.component.css']
 })
 export class AutenticacaoComponent {
     public abaAtiva: Aba = 'login-usuario';
@@ -39,6 +39,12 @@ export class AutenticacaoComponent {
     public cadastrando: Boolean = false;
 
     public deslogando: Boolean = false;
+
+    // Esqueci minha senha
+    public emailEsqueci = '';
+    public erroEmailEsqueci: string | null = null;
+    public enviandoLink = false;
+    public linkEnviado = false;
 
     private readonly _destroy$ = new Subject<void>();
 
@@ -64,6 +70,11 @@ export class AutenticacaoComponent {
         this.errosFormCadastro = {};
         this.tentouCadastrar = false;
         this.cadastrando = false;
+
+        this.emailEsqueci = '';
+        this.erroEmailEsqueci = null;
+        this.enviandoLink = false;
+        this.linkEnviado = false;
 
         this.abaAtiva = aba as Aba;
         this._cdr.detectChanges();
@@ -178,6 +189,41 @@ export class AutenticacaoComponent {
                     )
                 };
                 this.cadastrando = false;
+            }
+        });
+    }
+
+    // Envia o link de redefinicao para o e-mail informado.
+    solicitarRedefinicaoSenha(): void {
+        if (this.enviandoLink) {
+            return;
+        }
+
+        this.erroEmailEsqueci = validarEmailUsuario(this.emailEsqueci?.trim());
+        if (this.erroEmailEsqueci) {
+            return;
+        }
+
+        this.enviandoLink = true;
+        this.mensagem = null;
+
+        this._autenticacaoService.solicitarRedefinicaoSenha(
+            this.emailEsqueci.trim()
+        ).pipe(
+            takeUntil(this._destroy$)
+        ).subscribe({
+            next: () => {
+                this.linkEnviado = true;
+                this.enviandoLink = false;
+                this._cdr.detectChanges();
+            },
+            error: (erro) => {
+                this.mensagem = {
+                    tipo: TipoMensagem.ERRO,
+                    texto: mensagemDeErro(erro, ERRO_ESQUECI_SENHA_DEFAULT)
+                };
+                this.enviandoLink = false;
+                this._cdr.detectChanges();
             }
         });
     }
