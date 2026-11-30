@@ -55,6 +55,20 @@ describe('PrivacidadeComponent (LGPD - C08.1)', () => {
 
   afterEach(() => sessionStorage.clear());
 
+  it('deve manter a versao padrao do texto se nao conseguir pegar a versao', () => {
+    privacidadeServiceMock.obterPolitica.and.returnValue(
+      throwError(() => {
+        error: 'Erro'
+      })
+    );
+
+    fixture = TestBed.createComponent(PrivacidadeComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    expect(component.versaoPolitica).toEqual('1.0')
+  })
+
   it('deve carregar a versao vigente da politica', () => {
     expect(privacidadeServiceMock.obterPolitica).toHaveBeenCalled();
     expect(component.versaoPolitica).toBe('2.0');
