@@ -1,0 +1,129 @@
+
+<app-navbar rotaLogo="/home"></app-navbar>
+
+<main class="auth-pagina">
+
+  <div
+    *ngIf="mensagem"
+    class="aviso auth-aviso"
+    [ngClass]="mensagem.tipo === 'erro' ? 'aviso-erro' : 'aviso-sucesso'"
+    [attr.role]="mensagem.tipo === 'erro' ? 'alert' : 'status'"
+  >
+    {{ mensagem.texto }}
+  </div>
+
+  <div class="redefinir-centro">
+
+    <section class="auth-formulario">
+
+      <span class="auth-mini-titulo">RECUPERAR ACESSO</span>
+
+      <!-- Conferindo o link -->
+      <ng-container *ngIf="estado === 'validando'">
+        <h2>Conferindo o link...</h2>
+        <p class="auth-descricao" role="status">Aguarde um instante.</p>
+      </ng-container>
+
+      <!-- Nova senha -->
+      <ng-container *ngIf="estado === 'formulario'">
+        <h2>Crie uma nova senha.</h2>
+
+        <p class="auth-descricao">
+          Use pelo menos 8 caracteres. Depois de salvar, você vai precisar entrar de novo em todos os dispositivos.
+        </p>
+
+        <form class="auth-cartao" (ngSubmit)="salvarNovaSenha()">
+
+          <div class="auth-campo" [class.auth-campo-erro]="erros.novaSenha">
+            <label for="novaSenha">Nova senha</label>
+
+            <input
+              name="novaSenha"
+              id="novaSenha"
+              type="password"
+              autocomplete="new-password"
+              placeholder="Mínimo de 8 caracteres"
+              [(ngModel)]="novaSenha"
+              [attr.aria-invalid]="!!erros.novaSenha"
+              [attr.aria-describedby]="erros.novaSenha ? 'erro-novaSenha' : null"
+            >
+
+            <span *ngIf="erros.novaSenha" id="erro-novaSenha" class="erro-campo">
+              {{ erros.novaSenha }}
+            </span>
+          </div>
+
+          <div class="auth-campo" [class.auth-campo-erro]="erros.confirmarSenha">
+            <label for="confirmarSenha">Confirme a nova senha</label>
+
+            <input
+              name="confirmarSenha"
+              id="confirmarSenha"
+              type="password"
+              autocomplete="new-password"
+              placeholder="Digite a senha de novo"
+              [(ngModel)]="confirmarSenha"
+              [attr.aria-invalid]="!!erros.confirmarSenha"
+              [attr.aria-describedby]="erros.confirmarSenha ? 'erro-confirmarSenha' : null"
+            >
+
+            <span *ngIf="erros.confirmarSenha" id="erro-confirmarSenha" class="erro-campo">
+              {{ erros.confirmarSenha }}
+            </span>
+          </div>
+
+          <button
+            type="submit"
+            class="botao botao-primario auth-botao"
+            [disabled]="salvando"
+          >
+            {{ salvando ? 'Salvando...' : 'Salvar nova senha' }}
+          </button>
+
+        </form>
+      </ng-container>
+
+      <!-- Link invalido ou expirado -->
+      <ng-container *ngIf="estado === 'invalido'">
+        <h2>Link inválido ou expirado.</h2>
+
+        <p class="auth-descricao">
+          O link de redefinição vale por 30 minutos e só pode ser usado uma vez.
+          Peça um novo na tela de login, em "Esqueci minha senha".
+        </p>
+
+        <div class="auth-cartao">
+          <button
+            type="button"
+            class="botao botao-primario auth-botao"
+            (click)="irParaLogin()"
+          >
+            Voltar ao login
+          </button>
+        </div>
+      </ng-container>
+
+      <!-- Sucesso -->
+      <ng-container *ngIf="estado === 'concluido'">
+        <h2>Senha alterada!</h2>
+
+        <p class="auth-descricao" role="status">
+          Sua nova senha já está valendo. Entre com ela para continuar.
+        </p>
+
+        <div class="auth-cartao">
+          <button
+            type="button"
+            class="botao botao-primario auth-botao"
+            (click)="irParaLogin()"
+          >
+            Fazer login
+          </button>
+        </div>
+      </ng-container>
+
+    </section>
+
+  </div>
+
+</main>

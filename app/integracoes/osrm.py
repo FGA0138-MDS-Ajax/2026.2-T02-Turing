@@ -6,6 +6,7 @@ quem chama aplique o fallback (TomTom, previsto em C07.2).
 import requests
 
 from app.core.config import settings
+from app.integracoes.erros import DescreverErroHttp
 
 
 class ErroOsrm(Exception):
@@ -27,7 +28,8 @@ def _Consultar(caminho, parametros):
         resposta.raise_for_status()
         dados = resposta.json()
     except (requests.RequestException, ValueError) as erro:
-        raise ErroOsrm(f"Falha ao consultar o OSRM: {erro}") from erro
+        # C08.1: nao repassa a URL (com coordenadas) para os logs.
+        raise ErroOsrm(f"Falha ao consultar o OSRM: {DescreverErroHttp(erro)}") from erro
     if dados.get("code") != "Ok":
         raise ErroOsrm(f"OSRM respondeu com código {dados.get('code')}: {dados.get('message', '')}")
     return dados

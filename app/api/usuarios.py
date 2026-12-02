@@ -22,6 +22,7 @@ def _Serializar(usuario):
         "telefone": usuario.telefone,
         "ativo": usuario.ativo,
         "perfil": usuario.perfil.codigo,
+        "anonimizado": getattr(usuario, "anonimizado_em", None) is not None,
         "criado_em": (
             usuario.criado_em.isoformat()
             if usuario.criado_em else None
@@ -121,6 +122,13 @@ def AtualizarUsuario(usuarioId):
 
     if not usuario:
         abort(404, description="Usuário não encontrado.")
+
+    # LGPD (C08.1): a anonimizacao pedida pelo titular e irreversivel.
+    if getattr(usuario, "anonimizado_em", None) is not None:
+        abort(
+            409,
+            description="Conta anonimizada a pedido do titular não pode ser alterada."
+        )
 
     dados = LerCorpo(UsuarioUpdate)
     alteracoes = dados.model_dump(exclude_unset=True)

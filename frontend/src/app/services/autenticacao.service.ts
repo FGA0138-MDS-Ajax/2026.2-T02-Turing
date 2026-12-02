@@ -42,6 +42,32 @@ export class AutenticacaoService {
     );
   }
 
+  // Esqueci minha senha: pede o link de redefinicao por e-mail.
+  // A API responde igual exista ou nao a conta.
+  public solicitarRedefinicaoSenha(email: string): Observable<{ detail: string }> {
+    return this.http.post<{ detail: string }>(
+      `${this.apiUrl}/auth/esqueci-senha`,
+      { email }
+    );
+  }
+
+  // Confere se o link recebido por e-mail ainda vale.
+  public validarLinkRedefinicao(token: string): Observable<{ valido: boolean }> {
+    return this.http.post<{ valido: boolean }>(
+      `${this.apiUrl}/auth/redefinir-senha/validar`,
+      { token }
+    );
+  }
+
+  // Grava a nova senha usando o token do link.
+  public redefinirSenha(token: string, novaSenha: string): Observable<HttpResponse<any>> {
+    return this.http.post<any>(
+      `${this.apiUrl}/auth/redefinir-senha`,
+      { token, nova_senha: novaSenha },
+      { observe: 'response' }
+    );
+  }
+
   // Remove as informacoes de login armazenadas no navegador.
   public removerSessionLogin(): void {
     sessionStorage.removeItem('BearerToken');

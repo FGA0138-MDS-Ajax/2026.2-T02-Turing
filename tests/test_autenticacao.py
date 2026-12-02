@@ -118,7 +118,9 @@ def dados_validos():
     return {
         "nome": "Motorista Teste",
         "email": "motorista@example.com",
-        "senha": "SenhaSegura123!"
+        "senha": "SenhaSegura123!",
+        # C08.1: o cadastro publico exige o aceite da politica.
+        "aceite_privacidade": True
     }
 
 

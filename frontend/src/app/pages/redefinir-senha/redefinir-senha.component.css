@@ -1,0 +1,14 @@
+/* Reaproveita o visual da tela de autenticacao, em uma coluna. */
+
+.redefinir-centro {
+  display: flex;
+  justify-content: center;
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding-top: clamp(0.5rem, 3vw, 2rem);
+}
+
+.redefinir-centro .auth-mini-titulo {
+  display: block;
+  margin-bottom: 1rem;
+}

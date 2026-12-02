@@ -20,6 +20,10 @@ class UsuarioModel(Base):
     telefone = Column(String(25), nullable=True)
     ativo = Column(Boolean, nullable=False, default=True)
     ultimo_acesso_em = Column(DateTime, nullable=True)
+    # LGPD (C08.1): registro do consentimento e da anonimizacao da conta.
+    privacidade_aceita_em = Column(DateTime, nullable=True)
+    privacidade_versao = Column(String(20), nullable=True)
+    anonimizado_em = Column(DateTime, nullable=True)
     criado_em = Column(TIMESTAMP, server_default=func.now(), nullable=False)
     atualizado_em = Column(TIMESTAMP, server_default=func.now(), onupdate=func.now(), nullable=False)
     perfil = relationship("PerfilModel")
@@ -35,4 +39,16 @@ class SessaoModel(Base):
     expira_em = Column(DateTime, nullable=False)
     revogada_em = Column(DateTime, nullable=True)
     criada_em = Column(TIMESTAMP, server_default=func.now(), nullable=False)
+    usuario = relationship("UsuarioModel")
+
+class RedefinicaoSenhaModel(Base):
+    """Pedido de "Esqueci minha senha". Guarda so o hash do token do link."""
+    __tablename__ = "redefinicoes_senha"
+    id = Column(BigInteger, primary_key=True, autoincrement=True)
+    usuario_id = Column(BigInteger, ForeignKey("usuarios.id", ondelete="CASCADE"), nullable=False, index=True)
+    token_hash = Column(String(64), nullable=False, unique=True)
+    ip_origem = Column(String(45), nullable=True)
+    expira_em = Column(DateTime, nullable=False)
+    usado_em = Column(DateTime, nullable=True)
+    criado_em = Column(DateTime, server_default=func.now(), nullable=False)
     usuario = relationship("UsuarioModel")

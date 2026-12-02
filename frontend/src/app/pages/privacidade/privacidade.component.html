@@ -1,0 +1,159 @@
+<app-navbar rotaLogo="/home"></app-navbar>
+
+<main class="conteudo">
+
+    <div class="cabecalho-pagina">
+        <div>
+            <h1>Política de Privacidade</h1>
+            <p class="descricao">
+                Como o OpenRoute trata seus dados pessoais, conforme a Lei Geral de Proteção de Dados
+                (Lei nº 13.709/2018). Versão {{ versaoPolitica }}.
+            </p>
+        </div>
+    </div>
+
+    <div
+        *ngIf="mensagem"
+        class="aviso"
+        [ngClass]="mensagem.tipo === 'erro' ? 'aviso-erro' : 'aviso-sucesso'"
+        [attr.role]="mensagem.tipo === 'erro' ? 'alert' : 'status'"
+    >
+        {{ mensagem.texto }}
+    </div>
+
+    <!-- Direitos do titular: so aparece para quem esta logado -->
+    <section *ngIf="logado" class="cartao meus-dados" aria-labelledby="titulo-meus-dados">
+        <h2 id="titulo-meus-dados">Meus dados</h2>
+
+        <div class="acao-titular">
+            <div>
+                <h3>Exportar meus dados</h3>
+                <p>Baixe um arquivo JSON com todos os dados que o OpenRoute guarda sobre você: conta, endereços, rotas e acessos.</p>
+            </div>
+            <button type="button" class="botao botao-secundario" (click)="exportarDados()" [disabled]="exportando">
+                {{ exportando ? 'Exportando...' : 'Exportar dados' }}
+            </button>
+        </div>
+
+        <div class="acao-titular acao-perigo" *ngIf="!ehAdm">
+            <div class="ocupa-largura">
+                <h3>Excluir minha conta</h3>
+                <p>
+                    Seu nome, e-mail, telefone, endereços cadastrados e histórico de acessos são apagados de forma
+                    definitiva. As rotas já calculadas ficam apenas com dados estatísticos (distância, tempo e cidade).
+                    Esta ação não pode ser desfeita.
+                </p>
+
+                <form class="form-exclusao" (ngSubmit)="excluirConta()">
+                    <div class="campo" [class.campo-erro]="errosExclusao.senha">
+                        <label for="senhaExclusao">Confirme sua senha</label>
+                        <input
+                            id="senhaExclusao"
+                            name="senhaExclusao"
+                            type="password"
+                            autocomplete="current-password"
+                            [(ngModel)]="senhaExclusao"
+                            [attr.aria-invalid]="!!errosExclusao.senha"
+                            [attr.aria-describedby]="errosExclusao.senha ? 'erro-senhaExclusao' : null"
+                        >
+                        <span *ngIf="errosExclusao.senha" id="erro-senhaExclusao" class="erro-campo">{{ errosExclusao.senha }}</span>
+                    </div>
+
+                    <div class="campo" [class.campo-erro]="errosExclusao.confirmacao">
+                        <label for="confirmacaoExclusao" class="rotulo-checkbox">
+                            <input
+                                id="confirmacaoExclusao"
+                                name="confirmacaoExclusao"
+                                type="checkbox"
+                                [(ngModel)]="confirmouExclusao"
+                                [attr.aria-invalid]="!!errosExclusao.confirmacao"
+                                [attr.aria-describedby]="errosExclusao.confirmacao ? 'erro-confirmacaoExclusao' : null"
+                            >
+                            <span>Entendo que a exclusão é permanente.</span>
+                        </label>
+                        <span *ngIf="errosExclusao.confirmacao" id="erro-confirmacaoExclusao" class="erro-campo">{{ errosExclusao.confirmacao }}</span>
+                    </div>
+
+                    <div>
+                        <button type="submit" class="botao botao-cancelar" [disabled]="excluindo">
+                            {{ excluindo ? 'Excluindo...' : 'Excluir minha conta' }}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <p class="nota" *ngIf="ehAdm">
+            Contas de administrador não podem ser excluídas por aqui. Peça a outro administrador.
+        </p>
+    </section>
+
+    <section *ngIf="!logado" class="cartao aviso-login">
+        <p>Para exportar ou excluir seus dados, faça login.</p>
+        <button type="button" class="botao botao-primario" (click)="irParaLogin()">Fazer login</button>
+    </section>
+
+    <!-- Texto da politica -->
+    <article class="cartao politica">
+        <h2>1. Quem trata seus dados</h2>
+        <p>
+            O OpenRoute é uma plataforma web de otimização de rotas de entrega desenvolvida pela equipe Turing
+            na disciplina de Métodos de Desenvolvimento de Software (UnB/FGA). A equipe é a controladora dos
+            dados tratados pela plataforma.
+        </p>
+
+        <h2>2. Quais dados coletamos</h2>
+        <ul>
+            <li><strong>Cadastro:</strong> nome, e-mail, telefone (opcional) e senha. A senha é guardada apenas como <em>hash</em> e ninguém consegue lê-la.</li>
+            <li><strong>Entregas:</strong> endereços dos destinos, janelas de horário e as coordenadas geográficas obtidas a partir deles.</li>
+            <li><strong>Rotas:</strong> ordem das paradas, trajeto no mapa, distância e tempo estimados.</li>
+            <li><strong>Acesso:</strong> endereço IP, navegador e horários de login, usados para manter sua sessão segura.</li>
+        </ul>
+
+        <h2>3. Para que usamos (finalidade e base legal)</h2>
+        <ul>
+            <li>Autenticar você e proteger sua conta (art. 7º, V e IX, LGPD).</li>
+            <li>Validar endereços e calcular a sequência de entregas e o trajeto (art. 7º, I e V, LGPD).</li>
+        </ul>
+        <p>Não usamos seus dados para publicidade e não os vendemos.</p>
+
+        <h2>4. Com quem compartilhamos</h2>
+        <p>Para calcular as rotas, enviamos apenas o necessário a serviços públicos de mapas:</p>
+        <ul>
+            <li><strong>Geoportal DF</strong> e <strong>Nominatim (OpenStreetMap)</strong>: recebem o endereço para devolver as coordenadas.</li>
+            <li><strong>OSRM</strong>: recebe as coordenadas dos pontos para calcular distâncias e o trajeto.</li>
+            <li><strong>OpenStreetMap</strong>: fornece as imagens do mapa exibido no seu navegador.</li>
+        </ul>
+        <p>Seu nome, e-mail e telefone não são enviados a esses serviços.</p>
+
+        <h2>5. Por quanto tempo guardamos</h2>
+        <ul>
+            <li>Dados da conta, endereços e rotas: enquanto sua conta existir.</li>
+            <li>Registros de acesso (IP e navegador): apagados 30 dias após o fim da sessão.</li>
+            <li>Ao excluir a conta, os dados pessoais são apagados ou anonimizados na hora.</li>
+        </ul>
+
+        <h2>6. Como protegemos</h2>
+        <ul>
+            <li>Senhas e tokens de acesso guardados apenas como <em>hash</em>.</li>
+            <li>A sessão expira após 30 minutos sem uso ou 12 horas após o login.</li>
+            <li>Cada usuário só acessa os próprios endereços e rotas.</li>
+            <li>A API só aceita requisições do site oficial do OpenRoute e não guarda respostas em cache.</li>
+            <li>Os registros de erro do sistema não guardam endereços nem coordenadas.</li>
+        </ul>
+
+        <h2>7. Seus direitos (art. 18, LGPD)</h2>
+        <ul>
+            <li><strong>Acesso e portabilidade:</strong> use "Exportar dados" acima.</li>
+            <li><strong>Correção:</strong> edite seus endereços no painel; para dados da conta, fale com um administrador.</li>
+            <li><strong>Eliminação e revogação do consentimento:</strong> use "Excluir minha conta" acima.</li>
+            <li><strong>Informação sobre compartilhamento:</strong> descrita na seção 4.</li>
+        </ul>
+
+        <p class="nota">
+            Dúvidas sobre privacidade? Fale com a equipe pelo repositório do projeto ou com um administrador da plataforma.
+            <a routerLink="/home">Voltar para o início</a>.
+        </p>
+    </article>
+
+</main>
